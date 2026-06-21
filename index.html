@@ -1,0 +1,2703 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZapMob — Mascotte & Illustrations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ================================================================
+       DESIGN SYSTEM ZAPMOB
+       Tokens semantiques (HSL) + palette de marque (#7035EB violet etc.)
+       Source : design.md / tailwind.config.ts / globals.css
+       ================================================================ */
+    :root {
+      --background: 35 33% 97%;        /* #FAF8F5 */
+      --foreground: 220 47% 11%;       /* #111827 */
+      --card: 0 0% 100%;               /* #FFFFFF */
+      --card-foreground: 220 47% 11%;
+      --primary: 261 80% 56%;          /* #7035EB */
+      --primary-foreground: 0 0% 100%;
+      --secondary: 220 13% 91%;
+      --muted: 200 20% 96%;            /* #F5F9FC */
+      --muted-foreground: 220 9% 46%;  /* #6B7280 */
+      --accent: 200 20% 96%;
+      --destructive: 4 80% 54%;        /* #E8312D */
+      --border: 220 13% 83%;           /* #D1D5DB */
+      --input: 220 13% 83%;
+      --ring: 261 80% 56%;
+      --radius: 0.75rem;
+
+      /* Palette de marque (utile pour les futurs badges metier) */
+      --zap-blue: #0070FD;
+      --zap-green: #1CBF52;
+      --zap-orange: #FF8918;
+      --zap-red: #E8312D;
+      --zap-success: #1DAE4D;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: hsl(var(--background));
+      background-image: radial-gradient(circle, #E0DBD4 0.8px, transparent 0.8px);
+      background-size: 20px 20px;
+      font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+      font-weight: 400;
+      color: hsl(var(--foreground));
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* === Layout : sidebar fixe a gauche + contenu === */
+    .layout { display: flex; min-height: 100vh; }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      align-self: flex-start;
+      width: 300px;
+      flex-shrink: 0;
+      height: 100vh;
+      padding: 24px 18px;
+      background: hsl(var(--card));
+      border-right: 1px solid hsl(var(--border));
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      overflow-y: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      padding: 4px 14px 20px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid hsl(var(--border));
+    }
+    .brand-logo {
+      display: block;
+      width: 140px;
+      height: auto;
+    }
+
+    /* === Search global (sidebar) === */
+    .global-search {
+      position: relative;
+      padding: 0 0 12px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid hsl(var(--border));
+    }
+    .global-search-input {
+      display: block;
+      width: 100%;
+      height: 40px;
+      padding: 0 12px 0 38px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: inherit;
+      border-radius: 10px;
+      border: 1px solid hsl(var(--border));
+      background-color: hsl(var(--background));
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237035EB' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='7'/><line x1='21' y1='21' x2='16.65' y2='16.65'/></svg>");
+      background-repeat: no-repeat;
+      background-position: 12px 50%;
+      background-size: 16px 16px;
+      color: hsl(var(--foreground));
+      outline: none;
+      box-sizing: border-box;
+      -webkit-appearance: none;
+      appearance: none;
+      transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+    }
+    .global-search-input::placeholder {
+      color: hsl(var(--muted-foreground));
+      font-weight: 500;
+    }
+    .global-search-input:focus-visible {
+      border-color: hsl(var(--ring));
+      background-color: hsl(var(--card));
+      box-shadow: 0 0 0 3px hsl(var(--ring) / 0.20);
+    }
+
+    /* === Bouton "Copier en markdown" (global, sous la recherche) === */
+    .copy-md-global {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      height: 36px;
+      margin-bottom: 14px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid hsl(var(--border));
+      background: hsl(var(--card));
+      color: hsl(var(--muted-foreground));
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.15s, background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+    .copy-md-global svg { width: 14px; height: 14px; display: block; }
+    .copy-md-global:hover {
+      color: hsl(var(--primary));
+      border-color: hsl(var(--primary));
+      background: hsl(var(--primary) / 0.06);
+    }
+    .copy-md-global:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px hsl(var(--ring) / 0.30);
+    }
+    .copy-md-global.copied {
+      color: hsl(var(--primary-foreground));
+      background: hsl(var(--primary));
+      border-color: hsl(var(--primary));
+    }
+    .global-search-list {
+      position: absolute;
+      top: calc(100% - 6px);
+      left: 0;
+      right: 0;
+      list-style: none;
+      margin: 0;
+      padding: 6px;
+      background: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: 12px;
+      max-height: 340px;
+      overflow-y: auto;
+      z-index: 30;
+      box-shadow: 0 12px 32px rgba(17, 24, 39, 0.12);
+    }
+    .global-search-list[hidden] { display: none; }
+    .global-search-list li {
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: hsl(var(--foreground));
+      transition: background-color 0.15s, color 0.15s;
+    }
+    .global-search-list li:hover,
+    .global-search-list li.active {
+      background: hsl(var(--primary) / 0.07);
+      color: hsl(var(--primary));
+    }
+    .global-search-list li .gs-icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      color: hsl(var(--muted-foreground));
+    }
+    .global-search-list li.active .gs-icon { color: hsl(var(--primary)); }
+    .global-search-list li .gs-name { flex: 1; min-width: 0; }
+    .global-search-list li .gs-tag {
+      font-size: 11px;
+      font-weight: 500;
+      color: hsl(var(--muted-foreground));
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      flex-shrink: 0;
+    }
+    .global-search-list li.active .gs-tag { color: hsl(var(--primary) / 0.75); }
+    .global-search-list li .match {
+      color: hsl(var(--primary));
+      font-weight: 700;
+    }
+    .global-search-empty {
+      padding: 12px;
+      font-size: 12px;
+      color: hsl(var(--muted-foreground));
+      text-align: center;
+    }
+
+    /* Flash global = même animation que .search-flash mais réutilisable sur n'importe quel bloc */
+    .gs-flash {
+      animation: search-flash 1.1s ease-out;
+      border-color: hsl(var(--primary)) !important;
+    }
+
+    /* Groupes repliables */
+    .sidebar details { margin: 2px 0; }
+    .sidebar details > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: hsl(var(--muted-foreground));
+      font-weight: 600;
+      user-select: none;
+      transition: background-color 0.15s, color 0.15s;
+    }
+    .sidebar details > summary::-webkit-details-marker { display: none; }
+    .sidebar details > summary::marker { content: ''; }
+    .sidebar details > summary:hover {
+      background: hsl(var(--primary) / 0.05);
+      color: hsl(var(--primary));
+    }
+    .sidebar details > summary:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px hsl(var(--ring) / 0.45);
+    }
+    .sidebar details > summary .chevron {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.2s ease;
+      color: currentColor;
+      flex-shrink: 0;
+    }
+    .sidebar details[open] > summary { color: hsl(var(--foreground)); }
+    .sidebar details[open] > summary .chevron { transform: rotate(90deg); }
+
+    .sidebar .group-items {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 4px 0 6px;
+    }
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      color: hsl(var(--foreground));
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background-color 0.15s, color 0.15s;
+    }
+    .sidebar a:hover {
+      background: hsl(var(--primary) / 0.05);
+      color: hsl(var(--primary));
+    }
+    .sidebar a:active { background: hsl(var(--primary) / 0.10); }
+    .sidebar a:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px hsl(var(--ring) / 0.45);
+    }
+    .sidebar a .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: hsl(var(--primary));
+      opacity: 0.35;
+    }
+
+    .content {
+      flex: 1;
+      padding: 48px 32px 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .section {
+      width: 100%;
+      max-width: 1200px;
+      scroll-margin-top: 24px;
+    }
+    .section-header { margin: 0 0 24px; }
+
+    /* === Menu de telechargement (PNG / GIF) sur les mascottes === */
+    .dl-menu { position: absolute; top: 10px; right: 10px; z-index: 2; }
+    .dl-menu .dl-btn { position: static; }
+    .dl-menu-list {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 160px;
+      margin: 0;
+      padding: 6px;
+      list-style: none;
+      background: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(17, 24, 39, 0.16);
+      z-index: 5;
+    }
+    .dl-menu-list[hidden] { display: none; }
+    .dl-menu-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      color: hsl(var(--foreground));
+      transition: background-color 0.12s, color 0.12s;
+    }
+    .dl-menu-list li:hover { background: hsl(var(--primary) / 0.08); color: hsl(var(--primary)); }
+    .dl-menu-list li .ext {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: hsl(var(--muted-foreground));
+      letter-spacing: 0.04em;
+    }
+    .dl-menu-list li:hover .ext { color: hsl(var(--primary) / 0.75); }
+
+    .section-header .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: hsl(var(--primary));
+      font-weight: 600;
+      margin: 0 0 6px;
+    }
+    .section-header h1 {
+      font-size: 24px;
+      font-weight: 600;
+      color: hsl(var(--foreground));
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    .section-header .subtitle {
+      font-size: 14px;
+      color: hsl(var(--muted-foreground));
+      margin: 6px 0 0;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    /* === Input (h-48, rounded-lg, focus ring violet) === */
+    input[type="text"] {
+      height: 48px;
+      padding: 0 16px;
+      font-size: 16px;
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid hsl(var(--input));
+      background: hsl(var(--card));
+      color: hsl(var(--foreground));
+      outline: none;
+      font-family: inherit;
+      font-weight: 500;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input[type="text"]::placeholder {
+      color: hsl(var(--muted-foreground));
+      font-weight: 400;
+    }
+    input[type="text"]:focus-visible {
+      border-color: hsl(var(--ring));
+      box-shadow: 0 0 0 3px hsl(var(--ring) / 0.20);
+    }
+
+    /* === Search + suggestions === */
+    .search {
+      position: relative;
+      width: 380px;
+      max-width: 100%;
+      margin-bottom: 28px;
+    }
+    .search-suggestions {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      list-style: none;
+      margin: 0;
+      padding: 6px;
+      background: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: 16px;
+      max-height: 280px;
+      overflow-y: auto;
+      z-index: 10;
+      box-shadow: 0 12px 32px rgba(17, 24, 39, 0.12);
+    }
+    .search-suggestions[hidden] { display: none; }
+    .search-suggestions li {
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      color: hsl(var(--foreground));
+      font-weight: 500;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      transition: background-color 0.15s, color 0.15s;
+    }
+    .search-suggestions li:hover,
+    .search-suggestions li.active {
+      background: hsl(var(--primary) / 0.05);
+      color: hsl(var(--primary));
+    }
+    .search-suggestions li .match {
+      color: hsl(var(--primary));
+      font-weight: 600;
+    }
+    .search-suggestions li .hint-tag {
+      color: hsl(var(--muted-foreground));
+      font-size: 12px;
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
+      align-self: center;
+    }
+
+    /* === Flash de selection === */
+    @keyframes search-flash {
+      0%   { box-shadow: 0 0 0 0    hsl(var(--primary) / 0.50); }
+      40%  { box-shadow: 0 0 0 10px hsl(var(--primary) / 0.18); }
+      100% { box-shadow: 0 0 0 0    hsl(var(--primary) / 0); }
+    }
+    .search-flash {
+      animation: search-flash 0.9s ease-out;
+      border-color: hsl(var(--primary)) !important;
+    }
+
+    /* ================================================================
+       COMPOSANTS DE LA CHARTE (showcases pour graphiste/marketing)
+       ================================================================ */
+
+    /* Listes de regles */
+    .rules {
+      list-style: none;
+      padding: 0;
+      margin: 24px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .rules li {
+      position: relative;
+      padding: 0 0 0 22px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: hsl(var(--foreground));
+    }
+    .rules li::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 7px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: hsl(var(--primary));
+    }
+    .rules li.dont::before { background: hsl(var(--destructive)); }
+    .rules li strong { font-weight: 600; }
+
+    .ds-card {
+      background: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .ds-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .ds-cols-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 720px) { .ds-cols-2 { grid-template-columns: 1fr; } }
+    .ds-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: hsl(var(--muted-foreground));
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+    .ds-h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 0 0 12px;
+      color: hsl(var(--foreground));
+    }
+
+    /* --- Logo : clearspace + variantes --- */
+    .logo-board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 720px) { .logo-board { grid-template-columns: 1fr; } }
+    .logo-tile {
+      position: relative;
+      background: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 160px;
+    }
+    .logo-tile.dark {
+      background: hsl(var(--foreground));
+      border-color: hsl(var(--foreground));
+    }
+    .logo-tile.muted { background: hsl(var(--muted)); }
+    .logo-tile img.full   { width: 180px; height: auto; display: block; }
+    .logo-tile img.icon   { width: 64px;  height: 64px; display: block; }
+
+    .clearspace {
+      position: relative;
+      background: hsl(var(--card));
+      border: 1px dashed hsl(var(--primary) / 0.45);
+      border-radius: 16px;
+      padding: 40px;
+      display: inline-block;
+    }
+    .clearspace img { width: 180px; height: auto; display: block; }
+    .clearspace::before, .clearspace::after,
+    .clearspace > .x, .clearspace > .y {
+      position: absolute;
+      color: hsl(var(--primary));
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .clearspace::before { content: "X"; top: 16px; left: 50%; transform: translateX(-50%); }
+    .clearspace::after  { content: "X"; bottom: 16px; left: 50%; transform: translateX(-50%); }
+    .clearspace .x      { left: 16px; top: 50%; transform: translateY(-50%); }
+    .clearspace .y      { right: 16px; top: 50%; transform: translateY(-50%); }
+
+    /* --- Couleurs --- */
+    .swatch {
+      position: relative;
+      border: 1px solid hsl(var(--border));
+      border-radius: 16px;
+      overflow: hidden;
+      background: hsl(var(--card));
+    }
+    .swatch-color {
+      position: relative;
+      height: 96px;
+      display: block;
+    }
+
+    /* === Bouton copie (hex / valeur) === */
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid hsl(var(--border));
+      background: hsl(var(--card));
+      color: hsl(var(--muted-foreground));
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: ui-monospace, Menlo, Monaco, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      z-index: 2;
+      opacity: 0.92;
+      transition: opacity 0.15s, color 0.15s, background-color 0.15s, border-color 0.15s, transform 0.15s;
+    }
+    .copy-btn svg { display: block; }
+    .copy-btn:hover {
+      opacity: 1;
+      background: hsl(var(--primary));
+      color: hsl(var(--primary-foreground));
+      border-color: hsl(var(--primary));
+      transform: translateY(-1px);
+    }
+    .copy-btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px hsl(var(--ring) / 0.30);
+    }
+    .copy-btn:active { transform: translateY(0); }
+    .copy-btn.copied {
+      background: hsl(var(--primary));
+      color: hsl(var(--primary-foreground));
+      border-color: hsl(var(--primary));
+    }
+    .swatch-info {
+      padding: 12px 14px;
+    }
+    .swatch-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: hsl(var(--foreground));
+      margin: 0;
+    }
+    .swatch-meta {
+      font-size: 12px;
+      color: hsl(var(--muted-foreground));
+      margin: 2px 0 0;
+      font-family: ui-monospace, Menlo, Monaco, monospace;
+    }
+    .swatch-role {
+      font-size: 12px;
+      color: hsl(var(--muted-foreground));
+      margin: 6px 0 0;
+      line-height: 1.4;
+    }
+
+    /* --- Typographie --- */
+    .type-row {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      padding: 16px 20px;
+      border-bottom: 1px solid hsl(var(--border));
+    }
+    .type-row:last-child { border-bottom: none; }
+    .type-size {
+      flex-shrink: 0;
+      width: 80px;
+      font-size: 12px;
+      color: hsl(var(--muted-foreground));
+      font-family: ui-monospace, Menlo, Monaco, monospace;
+    }
+    .type-sample { color: hsl(var(--foreground)); }
+    .type-role {
+      flex-shrink: 0;
+      font-size: 12px;
+      color: hsl(var(--muted-foreground));
+      margin-left: auto;
+    }
+    .weights {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+    @media (max-width: 720px) { .weights { grid-template-columns: repeat(2, 1fr); } }
+    .weight-tile {
+      background: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+    .weight-tile .num {
+      font-size: 32px;
+      color: hsl(var(--foreground));
+      margin: 0;
+    }
+    .weight-tile .label {
+      font-size: 12px;
+      color: hsl(var(--muted-foreground));
+      margin: 4px 0 0;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .w-regular  { font-weight: 400; }
+    .w-medium   { font-weight: 500; }
+    .w-semibold { font-weight: 600; }
+    .w-bold     { font-weight: 700; }
+
+    /* --- Boutons --- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 52px;
+      padding: 0 24px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      background: hsl(var(--primary));
+      color: hsl(var(--primary-foreground));
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s;
+    }
+    .btn:hover { background: hsl(var(--primary) / 0.90); }
+    .btn:active { background: hsl(var(--primary) / 0.80); }
+    .btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px hsl(var(--ring) / 0.30);
+    }
+    .btn.sm { height: 44px; padding: 0 18px; font-size: 15px; }
+
+    .btn-outline {
+      background: hsl(var(--card));
+      color: hsl(var(--primary));
+      border: 2px solid hsl(var(--primary));
+    }
+    .btn-outline:hover { background: hsl(var(--primary) / 0.05); }
+    .btn-outline:active { background: hsl(var(--primary) / 0.10); }
+
+    .btn-ghost {
+      background: transparent;
+      color: hsl(var(--primary));
+    }
+    .btn-ghost:hover { background: hsl(var(--primary) / 0.05); }
+
+    .btn-destructive {
+      background: hsl(var(--destructive));
+      color: #fff;
+    }
+    .btn-destructive:hover { background: hsl(var(--destructive) / 0.90); }
+
+    .btn-link {
+      background: transparent;
+      color: hsl(var(--primary));
+      height: auto;
+      padding: 0;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .btn-link:hover { text-decoration: underline; }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* --- Champs --- */
+    .demo-input {
+      height: 48px;
+      width: 100%;
+      max-width: 360px;
+      padding: 0 16px;
+      font-size: 16px;
+      font-family: inherit;
+      font-weight: 500;
+      border-radius: 12px;
+      border: 1px solid hsl(var(--input));
+      background: hsl(var(--card));
+      color: hsl(var(--foreground));
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .demo-input::placeholder { color: hsl(var(--muted-foreground)); font-weight: 400; }
+    .demo-input:focus { border-color: hsl(var(--ring)); box-shadow: 0 0 0 3px hsl(var(--ring) / 0.20); }
+    .demo-input.error { border-color: hsl(var(--destructive)); }
+    .demo-input.error:focus { box-shadow: 0 0 0 3px hsl(var(--destructive) / 0.20); }
+    .field-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      margin: 0 0 6px;
+      color: hsl(var(--foreground));
+    }
+    .field-error {
+      font-size: 12px;
+      color: hsl(var(--destructive));
+      margin: 6px 0 0;
+    }
+
+    /* --- Onglets pilule --- */
+    .pill-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 500;
+      background: hsl(var(--card));
+      color: hsl(var(--muted-foreground));
+      border: 1px solid hsl(var(--border));
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .pill:hover { background: hsl(var(--muted)); }
+    .pill.active {
+      background: hsl(var(--primary));
+      color: hsl(var(--primary-foreground));
+      border-color: hsl(var(--primary));
+    }
+    .pill .count {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 8px;
+      border-radius: 9999px;
+      background: hsl(var(--primary) / 0.10);
+      color: hsl(var(--primary));
+    }
+    .pill.active .count {
+      background: hsl(0 0% 100% / 0.20);
+      color: #fff;
+    }
+
+    /* --- Cartes (demo) --- */
+    .demo-card {
+      background: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    .demo-card:hover {
+      box-shadow: 0 4px 6px -1px rgba(17, 24, 39, 0.08), 0 2px 4px -2px rgba(17, 24, 39, 0.05);
+    }
+    .demo-card h4 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 600;
+      color: hsl(var(--foreground));
+    }
+    .demo-card p {
+      margin: 0;
+      font-size: 14px;
+      color: hsl(var(--muted-foreground));
+      line-height: 1.5;
+    }
+
+    /* --- Badges --- */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    .badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+    }
+    .badge.success { background: rgba(29, 174, 77, 0.12); color: var(--zap-success); }
+    .badge.success .dot { background: var(--zap-success); }
+    .badge.info    { background: rgba(0, 112, 253, 0.12); color: var(--zap-blue); }
+    .badge.info .dot { background: var(--zap-blue); }
+    .badge.warn    { background: rgba(255, 137, 24, 0.15); color: #b35a00; }
+    .badge.warn .dot { background: var(--zap-orange); }
+    .badge.error   { background: rgba(232, 49, 45, 0.12); color: var(--zap-red); }
+    .badge.error .dot { background: var(--zap-red); }
+    .badge.neutral { background: hsl(var(--muted)); color: hsl(var(--muted-foreground)); }
+    .badge.neutral .dot { background: hsl(var(--muted-foreground)); }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* --- Liens --- */
+    .demo-link {
+      color: hsl(var(--primary));
+      font-weight: 500;
+      text-decoration: none;
+      transition: text-decoration-color 0.15s;
+    }
+    .demo-link:hover { text-decoration: underline; }
+
+    /* --- Espacements --- */
+    .space-row {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .space-bar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .space-bar .size {
+      width: 60px;
+      flex-shrink: 0;
+      font-size: 12px;
+      color: hsl(var(--muted-foreground));
+      font-family: ui-monospace, Menlo, Monaco, monospace;
+    }
+    .space-bar .bar {
+      height: 14px;
+      background: hsl(var(--primary) / 0.20);
+      border-left: 2px solid hsl(var(--primary));
+      border-right: 2px solid hsl(var(--primary));
+    }
+    .space-bar .role {
+      font-size: 13px;
+      color: hsl(var(--muted-foreground));
+    }
+
+    /* --- Rayons --- */
+    .radius-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 16px;
+    }
+    .radius-tile {
+      aspect-ratio: 1;
+      background: hsl(var(--primary) / 0.08);
+      border: 1px solid hsl(var(--primary) / 0.30);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: hsl(var(--foreground));
+    }
+    .radius-tile .px {
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .radius-tile .use {
+      font-size: 11px;
+      color: hsl(var(--muted-foreground));
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* --- Ombres --- */
+    .shadow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 24px;
+      padding: 16px 0;
+    }
+    .shadow-tile {
+      background: hsl(var(--card));
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      min-height: 100px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+    .shadow-tile .label {
+      font-size: 13px;
+      font-weight: 600;
+      color: hsl(var(--foreground));
+    }
+    .shadow-tile .use {
+      font-size: 12px;
+      color: hsl(var(--muted-foreground));
+    }
+    .shadow-1 { box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04); }
+    .shadow-2 { box-shadow: 0 4px 6px -1px rgba(17, 24, 39, 0.08), 0 2px 4px -2px rgba(17, 24, 39, 0.05); }
+    .shadow-3 { box-shadow: 0 12px 32px rgba(17, 24, 39, 0.12); }
+
+    /* --- Fond & motif --- */
+    .pattern-preview {
+      position: relative;
+      height: 180px;
+      border-radius: 16px;
+      background-color: hsl(var(--background));
+      background-image: radial-gradient(circle, #E0DBD4 0.8px, transparent 0.8px);
+      background-size: 20px 20px;
+      border: 1px solid hsl(var(--border));
+    }
+
+    /* === Galerie d'illustrations (grid 3 col) === */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      width: 100%;
+    }
+    .hero-cell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: 16px;
+      box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+      transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+    }
+    .hero-cell:hover {
+      box-shadow: 0 4px 6px -1px rgba(17, 24, 39, 0.08), 0 2px 4px -2px rgba(17, 24, 39, 0.05);
+      border-color: hsl(var(--border));
+      transform: translateY(-2px);
+    }
+    .zappy-hero {
+      display: block;
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    @media (max-width: 960px) { .hero-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .hero-grid { grid-template-columns: 1fr; } }
+
+    /* === Galerie d'animations === */
+    .zappy-grid {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+    }
+    .zappy-cell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      background: hsl(var(--card));
+      border-radius: 16px;
+      border: 1px solid hsl(var(--border));
+      box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+      min-width: 200px;
+      margin: 0;
+      transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+    }
+    .zappy-cell:hover {
+      box-shadow: 0 4px 6px -1px rgba(17, 24, 39, 0.08), 0 2px 4px -2px rgba(17, 24, 39, 0.05);
+      border-color: hsl(var(--border));
+      transform: translateY(-2px);
+    }
+    .zappy-cell figcaption {
+      font-size: 14px;
+      color: hsl(var(--foreground));
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .zappy-cell .hint {
+      font-size: 12px;
+      color: hsl(var(--muted-foreground));
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+      line-height: 1.4;
+      text-align: center;
+    }
+    .zappy-cell .hint em {
+      font-style: normal;
+      color: hsl(var(--primary));
+      font-weight: 500;
+    }
+
+    /* === Bouton de telechargement === */
+    .dl-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid hsl(var(--border));
+      background: hsl(var(--card));
+      color: hsl(var(--muted-foreground));
+      padding: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.55;
+      z-index: 2;
+      font-family: inherit;
+      transition: opacity 0.15s, color 0.15s, background-color 0.15s, border-color 0.15s, transform 0.15s;
+    }
+    .dl-btn svg { display: block; }
+    .dl-btn:hover {
+      opacity: 1;
+      background: hsl(var(--primary));
+      color: hsl(var(--primary-foreground));
+      border-color: hsl(var(--primary));
+      transform: translateY(-1px);
+    }
+    .dl-btn:focus-visible {
+      opacity: 1;
+      outline: none;
+      box-shadow: 0 0 0 3px hsl(var(--ring) / 0.30);
+    }
+    .dl-btn:active { transform: translateY(0); }
+
+    /* === Base commune aux 3 animations (spritesheet 3x3) === */
+    .zappy {
+      width: 180px;
+      height: 180px;
+      background-repeat: no-repeat;
+      background-size: 300% 300%;
+      background-position: 0% 0%;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    @keyframes zappy-cycle {
+      0%       { background-position: 0%   0%;   }
+      11.111%  { background-position: 50%  0%;   }
+      22.222%  { background-position: 100% 0%;   }
+      33.333%  { background-position: 0%   50%;  }
+      44.444%  { background-position: 50%  50%;  }
+      55.555%  { background-position: 100% 50%;  }
+      66.666%  { background-position: 0%   100%; }
+      77.777%  { background-position: 50%  100%; }
+      88.888%  { background-position: 100% 100%; }
+      100%     { background-position: 0%   0%;   }
+    }
+
+    .zappy-idle     { background-image: url('assets/mascots/owl_idle.png');     animation: zappy-cycle 1.35s step-end infinite; }
+    .zappy-walk     { background-image: url('assets/mascots/owl_walk.png');     animation: zappy-cycle 0.8s  step-end infinite; }
+    .zappy-fly      { background-image: url('assets/mascots/owl_fly.png');      animation: zappy-cycle 0.45s step-end infinite; }
+    .zappy-football { background-image: url('assets/mascots/owl_football.png'); animation: zappy-cycle 0.6s  step-end infinite; }
+    .zappy-magic    { background-image: url('assets/mascots/owl_magic.png');    animation: zappy-cycle 0.7s  step-end infinite; }
+    .zappy-success  { background-image: url('assets/mascots/owl_success.png');  animation: zappy-cycle 0.55s step-end infinite; }
+    .zappy-sleep    { background-image: url('assets/mascots/owl_sleep.png');    animation: zappy-cycle 1.8s  step-end infinite; }
+    .zappy-confused { background-image: url('assets/mascots/owl_confused.png'); animation: zappy-cycle 0.9s  step-end infinite; }
+    .zappy-notify   { background-image: url('assets/mascots/owl_notify.png');   animation: zappy-cycle 0.5s  step-end infinite; }
+    .zappy-dance    { background-image: url('assets/mascots/owl_dance.png');    animation: zappy-cycle 0.6s  step-end infinite; }
+
+    .zappy:hover {
+      background-image: url('assets/mascots/owl_fly.png');
+      animation: zappy-cycle 0.45s step-end infinite;
+    }
+
+    /* === Accessibilite : reduce motion === */
+    @media (prefers-reduced-motion: reduce) {
+      .zappy { animation: none !important; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* === Responsive : sidebar -> top bar sur mobile === */
+    @media (max-width: 720px) {
+      .layout { flex-direction: column; }
+      .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid hsl(var(--border));
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        padding: 14px 16px;
+        gap: 6px;
+      }
+      .brand { border: none; padding: 0; margin: 0 12px 0 0; }
+      .sidebar h2 { display: none; }
+      .sidebar a { padding: 8px 12px; }
+      .content { padding: 24px 16px 64px; gap: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="assets/logos/logo.svg" alt="ZapMob" class="brand-logo">
+      </div>
+
+      <div class="global-search">
+        <input type="text" class="global-search-input" placeholder="Recherche" autocomplete="off" aria-label="Recherche globale">
+        <ul class="global-search-list" hidden></ul>
+      </div>
+      <button id="copy-md-all" class="copy-md-global" type="button" aria-label="Copier toute la charte en markdown">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span class="copy-md-label">Copier en markdown</span>
+      </button>
+
+      <details class="nav-group" data-group="marque">
+        <summary>
+          <span>Marque</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </summary>
+        <div class="group-items">
+          <a href="#logo"><span class="dot"></span>Logo</a>
+          <a href="#couleurs"><span class="dot"></span>Couleurs</a>
+          <a href="#typographie"><span class="dot"></span>Typographie</a>
+          <a href="#fond"><span class="dot"></span>Fond &amp; motif</a>
+        </div>
+      </details>
+
+      <details class="nav-group" data-group="systeme">
+        <summary>
+          <span>Système</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </summary>
+        <div class="group-items">
+          <a href="#espacements"><span class="dot"></span>Espacements</a>
+          <a href="#rayons"><span class="dot"></span>Rayons</a>
+          <a href="#ombres"><span class="dot"></span>Ombres</a>
+        </div>
+      </details>
+
+      <details class="nav-group" data-group="composants">
+        <summary>
+          <span>Composants</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </summary>
+        <div class="group-items">
+          <a href="#boutons"><span class="dot"></span>Boutons</a>
+          <a href="#champs"><span class="dot"></span>Champs</a>
+          <a href="#onglets"><span class="dot"></span>Onglets pilule</a>
+          <a href="#cartes"><span class="dot"></span>Cartes</a>
+          <a href="#badges"><span class="dot"></span>Badges</a>
+          <a href="#liens"><span class="dot"></span>Liens</a>
+        </div>
+      </details>
+
+      <details class="nav-group" data-group="univers">
+        <summary>
+          <span>Univers</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </summary>
+        <div class="group-items">
+          <a href="#illustrations"><span class="dot"></span>Illustrations</a>
+          <a href="#mascottes"><span class="dot"></span>Mascottes</a>
+        </div>
+      </details>
+    </aside>
+
+    <main class="content">
+      <!-- ============================================================
+           LOGO
+           ============================================================ -->
+      <section id="logo" class="section">
+        <header class="section-header">
+          <p class="eyebrow">Marque</p>
+          <h1>Logo</h1>
+          <p class="subtitle">L'éclair violet ZapMob. Toujours lisible, jamais déformé.</p>
+        </header>
+
+        <div class="logo-board">
+          <div class="logo-tile" data-name="Logo horizontal" data-keywords="logo wordmark horizontal complet">
+            <img src="assets/logos/logo.svg" alt="Logo ZapMob horizontal" class="full">
+            <button class="dl-btn" data-download="assets/logos/logo.svg" type="button" aria-label="Télécharger logo.svg" title="Télécharger SVG">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
+          </div>
+          <div class="logo-tile" data-name="Icône seule" data-keywords="icone icon favicon avatar eclair">
+            <img src="assets/logos/logo-icon.svg" alt="Icône ZapMob" class="icon">
+            <button class="dl-btn" data-download="assets/logos/logo-icon.svg" type="button" aria-label="Télécharger logo-icon.svg" title="Télécharger SVG">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
+          </div>
+          <div class="logo-tile dark" data-name="Logo sur fond sombre" data-keywords="logo sombre dark fond noir">
+            <img src="assets/logos/logo.svg" alt="Logo ZapMob sur fond sombre" class="full">
+            <button class="dl-btn" data-download="assets/logos/logo.svg" type="button" aria-label="Télécharger logo.svg" title="Télécharger SVG">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
+          </div>
+          <div class="logo-tile muted" data-name="Icône sur fond gris" data-keywords="icone gris muted favicon">
+            <img src="assets/logos/logo-icon.svg" alt="Icône ZapMob sur fond gris clair" class="icon">
+            <button class="dl-btn" data-download="assets/logos/logo-icon.svg" type="button" aria-label="Télécharger logo-icon.svg" title="Télécharger SVG">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div style="margin-top: 24px;">
+          <p class="ds-label">Zone de respiration</p>
+          <div class="clearspace">
+            <span class="x">X</span>
+            <span class="y">X</span>
+            <img src="assets/logos/logo.svg" alt="Logo ZapMob avec zone de respiration">
+          </div>
+        </div>
+
+        <ul class="rules">
+          <li>Garder autour du logo une zone vide au moins égale à la hauteur de l'éclair.</li>
+          <li>Taille minimale en écran : <strong>24 px de haut</strong> pour la version horizontale, <strong>20 px</strong> pour l'icône seule.</li>
+          <li>Sur fond clair ou photo claire : version standard (éclair violet + « ZapMob » noir).</li>
+          <li>Sur fond sombre ou photo sombre : version blanche du wordmark.</li>
+          <li>L'icône seule s'utilise pour les favicons, avatars, watermarks ou supports très petits.</li>
+          <li class="dont">Ne jamais déformer, faire pivoter, recolorer le wordmark, ni recréer l'éclair à la main.</li>
+          <li class="dont">Ne pas poser le logo sur un fond qui n'offre pas assez de contraste — préférer alors la version sombre/claire dédiée.</li>
+        </ul>
+      </section>
+
+      <!-- ============================================================
+           COULEURS
+           ============================================================ -->
+      <section id="couleurs" class="section">
+        <header class="section-header">
+          <p class="eyebrow">Marque</p>
+          <h1>Couleurs</h1>
+          <p class="subtitle">Un violet phare, des neutres apaisants, des accents pour le statut.</p>
+        </header>
+
+        <p class="ds-label">Couleur principale</p>
+        <div class="ds-grid" style="margin-bottom: 32px;">
+          <div class="swatch" data-name="Violet ZapMob" data-keywords="violet primaire principal brand 7035eb" data-hex="#7035EB">
+            <span class="swatch-color" style="background:#7035EB;">
+              <button class="copy-btn" data-copy="#7035EB" type="button" aria-label="Copier #7035EB" title="Copier le code couleur">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-label">#7035EB</span>
+              </button>
+            </span>
+            <div class="swatch-info">
+              <p class="swatch-name">Violet ZapMob</p>
+              <p class="swatch-meta">#7035EB</p>
+              <p class="swatch-role">Couleur de marque. Boutons principaux, liens, focus, accents.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="ds-label">Neutres</p>
+        <div class="ds-grid" style="margin-bottom: 32px;">
+          <div class="swatch" data-name="Beige fond" data-keywords="beige fond background faf8f5" data-hex="#FAF8F5">
+            <span class="swatch-color" style="background:#FAF8F5;">
+              <button class="copy-btn" data-copy="#FAF8F5" type="button" aria-label="Copier #FAF8F5" title="Copier le code couleur">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-label">#FAF8F5</span>
+              </button>
+            </span>
+            <div class="swatch-info">
+              <p class="swatch-name">Beige fond</p>
+              <p class="swatch-meta">#FAF8F5</p>
+              <p class="swatch-role">Fond global de l'application et du site.</p>
+            </div>
+          </div>
+          <div class="swatch" data-name="Blanc" data-keywords="blanc white carte modale ffffff" data-hex="#FFFFFF">
+            <span class="swatch-color" style="background:#FFFFFF; border-bottom: 1px solid hsl(var(--border));">
+              <button class="copy-btn" data-copy="#FFFFFF" type="button" aria-label="Copier #FFFFFF" title="Copier le code couleur">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-label">#FFFFFF</span>
+              </button>
+            </span>
+            <div class="swatch-info">
+              <p class="swatch-name">Blanc</p>
+              <p class="swatch-meta">#FFFFFF</p>
+              <p class="swatch-role">Cartes, champs, modales, surfaces de contenu.</p>
+            </div>
+          </div>
+          <div class="swatch" data-name="Gris clair" data-keywords="gris clair muted f5f9fc" data-hex="#F5F9FC">
+            <span class="swatch-color" style="background:#F5F9FC;">
+              <button class="copy-btn" data-copy="#F5F9FC" type="button" aria-label="Copier #F5F9FC" title="Copier le code couleur">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-label">#F5F9FC</span>
+              </button>
+            </span>
+            <div class="swatch-info">
+              <p class="swatch-name">Gris clair</p>
+              <p class="swatch-meta">#F5F9FC</p>
+              <p class="swatch-role">Zones secondaires, fonds de section discrets.</p>
+            </div>
+          </div>
+          <div class="swatch" data-name="Gris moyen" data-keywords="gris moyen secondary muted-foreground 6b7280" data-hex="#6B7280">
+            <span class="swatch-color" style="background:#6B7280;">
+              <button class="copy-btn" data-copy="#6B7280" type="button" aria-label="Copier #6B7280" title="Copier le code couleur">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-label">#6B7280</span>
+              </button>
+            </span>
+            <div class="swatch-info">
+              <p class="swatch-name">Gris moyen</p>
+              <p class="swatch-meta">#6B7280</p>
+              <p class="swatch-role">Texte secondaire, légendes, métadonnées.</p>
+            </div>
+          </div>
+          <div class="swatch" data-name="Gris foncé" data-keywords="gris fonce noir foreground 111827" data-hex="#111827">
+            <span class="swatch-color" style="background:#111827;">
+              <button class="copy-btn" data-copy="#111827" type="button" aria-label="Copier #111827" title="Copier le code couleur">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-label">#111827</span>
+              </button>
+            </span>
+            <div class="swatch-info">
+              <p class="swatch-name">Gris foncé</p>
+              <p class="swatch-meta">#111827</p>
+              <p class="swatch-role">Texte principal, titres.</p>
+            </div>
+          </div>
+          <div class="swatch" data-name="Gris bordure" data-keywords="gris bordure border d1d5db" data-hex="#D1D5DB">
+            <span class="swatch-color" style="background:#D1D5DB;">
+              <button class="copy-btn" data-copy="#D1D5DB" type="button" aria-label="Copier #D1D5DB" title="Copier le code couleur">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-label">#D1D5DB</span>
+              </button>
+            </span>
+            <div class="swatch-info">
+              <p class="swatch-name">Gris bordure</p>
+              <p class="swatch-meta">#D1D5DB</p>
+              <p class="swatch-role">Bordures de cartes, séparateurs, contours de champs.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="ds-label">Accents sémantiques</p>
+        <div class="ds-grid">
+          <div class="swatch" data-name="Bleu" data-keywords="bleu blue info 0070fd" data-hex="#0070FD">
+            <span class="swatch-color" style="background:#0070FD;">
+              <button class="copy-btn" data-copy="#0070FD" type="button" aria-label="Copier #0070FD" title="Copier le code couleur">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-label">#0070FD</span>
+              </button>
+            </span>
+            <div class="swatch-info">
+              <p class="swatch-name">Bleu</p>
+              <p class="swatch-meta">#0070FD</p>
+              <p class="swatch-role">Info, déclencheur, état « en cours ».</p>
+            </div>
+          </div>
+          <div class="swatch" data-name="Vert" data-keywords="vert green positif 1cbf52" data-hex="#1CBF52">
+            <span class="swatch-color" style="background:#1CBF52;">
+              <button class="copy-btn" data-copy="#1CBF52" type="button" aria-label="Copier #1CBF52" title="Copier le code couleur">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-label">#1CBF52</span>
+              </button>
+            </span>
+            <div class="swatch-info">
+              <p class="swatch-name">Vert</p>
+              <p class="swatch-meta">#1CBF52</p>
+              <p class="swatch-role">Action positive, validé.</p>
+            </div>
+          </div>
+          <div class="swatch" data-name="Vert succès" data-keywords="vert succes success 1dae4d" data-hex="#1DAE4D">
+            <span class="swatch-color" style="background:#1DAE4D;">
+              <button class="copy-btn" data-copy="#1DAE4D" type="button" aria-label="Copier #1DAE4D" title="Copier le code couleur">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-label">#1DAE4D</span>
+              </button>
+            </span>
+            <div class="swatch-info">
+              <p class="swatch-name">Vert succès</p>
+              <p class="swatch-meta">#1DAE4D</p>
+              <p class="swatch-role">Succès, confirmation finale.</p>
+            </div>
+          </div>
+          <div class="swatch" data-name="Orange" data-keywords="orange warning attente ff8918" data-hex="#FF8918">
+            <span class="swatch-color" style="background:#FF8918;">
+              <button class="copy-btn" data-copy="#FF8918" type="button" aria-label="Copier #FF8918" title="Copier le code couleur">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-label">#FF8918</span>
+              </button>
+            </span>
+            <div class="swatch-info">
+              <p class="swatch-name">Orange</p>
+              <p class="swatch-meta">#FF8918</p>
+              <p class="swatch-role">Attente, vigilance, condition à valider.</p>
+            </div>
+          </div>
+          <div class="swatch" data-name="Rouge" data-keywords="rouge red erreur destructif e8312d" data-hex="#E8312D">
+            <span class="swatch-color" style="background:#E8312D;">
+              <button class="copy-btn" data-copy="#E8312D" type="button" aria-label="Copier #E8312D" title="Copier le code couleur">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-label">#E8312D</span>
+              </button>
+            </span>
+            <div class="swatch-info">
+              <p class="swatch-name">Rouge</p>
+              <p class="swatch-meta">#E8312D</p>
+              <p class="swatch-role">Erreur, action destructive.</p>
+            </div>
+          </div>
+        </div>
+
+        <ul class="rules">
+          <li>Règle <strong>60 / 30 / 10</strong> : 60 % de neutres (fond + cartes), 30 % de texte foncé, 10 % de violet pour guider l'œil.</li>
+          <li>Le violet est réservé aux éléments qui demandent une action ou attirent l'attention. Trop de violet le rend invisible.</li>
+          <li>Les accents bleu / vert / orange / rouge servent uniquement à indiquer un <strong>statut</strong> (info, succès, attente, erreur), pas à décorer.</li>
+          <li>Texte sur fond clair : utiliser le gris foncé pour le contenu principal et le gris moyen pour le secondaire — jamais du noir pur.</li>
+          <li class="dont">Ne pas inventer de nouvelles teintes de violet. Le violet ZapMob est unique.</li>
+          <li class="dont">Ne pas combiner deux couleurs d'accent dans le même bloc (ex. orange + rouge) — cela brouille le message.</li>
+        </ul>
+      </section>
+
+      <!-- ============================================================
+           TYPOGRAPHIE
+           ============================================================ -->
+      <section id="typographie" class="section">
+        <header class="section-header">
+          <p class="eyebrow">Marque</p>
+          <h1>Typographie</h1>
+          <p class="subtitle">Montserrat, en quatre graisses, du grand titre au petit label.</p>
+        </header>
+
+        <div class="ds-card" style="padding: 0;">
+          <div class="type-row">
+            <span class="type-size">28 px</span>
+            <span class="type-sample" style="font-size: 28px; font-weight: 600;">Promesse forte ZapMob</span>
+            <span class="type-role">Titre de page (large écran)</span>
+          </div>
+          <div class="type-row">
+            <span class="type-size">24 px</span>
+            <span class="type-sample" style="font-size: 24px; font-weight: 600;">Titre de page</span>
+            <span class="type-role">H1 par défaut</span>
+          </div>
+          <div class="type-row">
+            <span class="type-size">20 px</span>
+            <span class="type-sample" style="font-size: 20px; font-weight: 600;">Sous-titre majeur</span>
+            <span class="type-role">En-tête de sous-page</span>
+          </div>
+          <div class="type-row">
+            <span class="type-size">17 px</span>
+            <span class="type-sample" style="font-size: 17px; font-weight: 600;">Titre de section</span>
+            <span class="type-role">H2 / regroupement</span>
+          </div>
+          <div class="type-row">
+            <span class="type-size">16 px</span>
+            <span class="type-sample" style="font-size: 16px;">Texte courant lisible — paragraphes, descriptions, boutons.</span>
+            <span class="type-role">Corps de texte</span>
+          </div>
+          <div class="type-row">
+            <span class="type-size">14 px</span>
+            <span class="type-sample" style="font-size: 14px;">Labels, items de menu, texte secondaire.</span>
+            <span class="type-role">Secondaire</span>
+          </div>
+          <div class="type-row">
+            <span class="type-size">12 px</span>
+            <span class="type-sample" style="font-size: 12px;">Légende, aide, message d'erreur, badge.</span>
+            <span class="type-role">Légende</span>
+          </div>
+        </div>
+
+        <p class="ds-label" style="margin-top: 32px;">Graisses</p>
+        <div class="weights">
+          <div class="weight-tile">
+            <p class="num w-regular">Aa</p>
+            <p class="label">Regular · 400</p>
+          </div>
+          <div class="weight-tile">
+            <p class="num w-medium">Aa</p>
+            <p class="label">Medium · 500</p>
+          </div>
+          <div class="weight-tile">
+            <p class="num w-semibold">Aa</p>
+            <p class="label">SemiBold · 600</p>
+          </div>
+          <div class="weight-tile">
+            <p class="num w-bold">Aa</p>
+            <p class="label">Bold · 700</p>
+          </div>
+        </div>
+
+        <ul class="rules">
+          <li>Une seule police : <strong>Montserrat</strong>, dans toute la marque (web, app, supports imprimés, social).</li>
+          <li>Titres et sous-titres en <strong>SemiBold (600)</strong>. Labels, boutons et onglets en <strong>Medium (500)</strong>. Texte courant en <strong>Regular (400)</strong>.</li>
+          <li>Le <strong>Bold (700)</strong> est réservé aux emphases ponctuelles (chiffres clés, mots à marquer).</li>
+          <li>Pas de majuscules sur les titres longs. Les majuscules sont permises uniquement sur les très courts labels (eyebrow, tag).</li>
+          <li>Hauteur de ligne aérée pour les paragraphes (≈ 1,5×), plus serrée pour les titres (≈ 1,2×).</li>
+          <li class="dont">Ne pas mélanger plusieurs polices. Pas de Italic, pas de polices décoratives à côté de Montserrat.</li>
+        </ul>
+      </section>
+
+      <!-- ============================================================
+           FOND & MOTIF
+           ============================================================ -->
+      <section id="fond" class="section">
+        <header class="section-header">
+          <p class="eyebrow">Marque</p>
+          <h1>Fond &amp; motif</h1>
+          <p class="subtitle">Le beige tramé de petits points : signature visuelle de toutes nos pages.</p>
+        </header>
+        <div class="pattern-preview">
+          <button class="dl-btn" data-download="assets/patterns/zappy_pattern.png" type="button" aria-label="Télécharger le fond + motif (PNG haute qualité)" title="Télécharger le fond + motif (PNG 2560x1440)">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+        </div>
+        <ul class="rules">
+          <li>Fond beige <strong>#FAF8F5</strong> avec un motif de points discrets espacés de 20 px.</li>
+          <li>Le motif est subtil : on doit le sentir, pas le lire.</li>
+          <li>Toutes les zones de contenu (cartes, modales, blocs) sont posées en blanc par-dessus ce fond.</li>
+          <li class="dont">Ne pas remplacer le beige par du blanc pur sur les pages marketing — il fait partie de l'identité.</li>
+          <li class="dont">Ne pas mettre le motif sur les cartes blanches : le fond beige+motif reste à l'extérieur.</li>
+        </ul>
+      </section>
+
+      <!-- ============================================================
+           ESPACEMENTS
+           ============================================================ -->
+      <section id="espacements" class="section">
+        <header class="section-header">
+          <p class="eyebrow">Système</p>
+          <h1>Espacements</h1>
+          <p class="subtitle">Une grille de respirations cohérentes. Les blancs racontent la hiérarchie.</p>
+        </header>
+        <div class="ds-card">
+          <div class="space-row">
+            <div class="space-bar">
+              <span class="size">4 px</span>
+              <div class="bar" style="width: 4px;"></div>
+              <span class="role">micro-respiration (icône + texte)</span>
+            </div>
+            <div class="space-bar">
+              <span class="size">8 px</span>
+              <div class="bar" style="width: 8px;"></div>
+              <span class="role">éléments très proches</span>
+            </div>
+            <div class="space-bar">
+              <span class="size">12 px</span>
+              <div class="bar" style="width: 12px;"></div>
+              <span class="role">à l'intérieur d'une carte</span>
+            </div>
+            <div class="space-bar">
+              <span class="size">16 px</span>
+              <div class="bar" style="width: 16px;"></div>
+              <span class="role">padding standard de carte</span>
+            </div>
+            <div class="space-bar">
+              <span class="size">24 px</span>
+              <div class="bar" style="width: 24px;"></div>
+              <span class="role">entre groupes de contenu</span>
+            </div>
+            <div class="space-bar">
+              <span class="size">32 px</span>
+              <div class="bar" style="width: 32px;"></div>
+              <span class="role">entre sous-sections</span>
+            </div>
+            <div class="space-bar">
+              <span class="size">56 px</span>
+              <div class="bar" style="width: 56px;"></div>
+              <span class="role">entre sections majeures</span>
+            </div>
+          </div>
+        </div>
+        <ul class="rules">
+          <li>Choisir l'espacement par <strong>multiples de 4</strong> (4, 8, 12, 16, 24, 32, 56).</li>
+          <li>Plus deux éléments sont liés, plus ils sont proches. Plus ils représentent des idées différentes, plus on les espace.</li>
+          <li>Sur mobile, réduire les très grands espacements (56 → 32) pour garder une page compacte.</li>
+        </ul>
+      </section>
+
+      <!-- ============================================================
+           RAYONS
+           ============================================================ -->
+      <section id="rayons" class="section">
+        <header class="section-header">
+          <p class="eyebrow">Système</p>
+          <h1>Rayons</h1>
+          <p class="subtitle">Des coins doux, jamais durs. La marque est ronde.</p>
+        </header>
+        <div class="radius-grid">
+          <div class="radius-tile" style="border-radius: 8px;">
+            <span class="px">8 px</span>
+            <span class="use">Badge</span>
+          </div>
+          <div class="radius-tile" style="border-radius: 10px;">
+            <span class="px">10 px</span>
+            <span class="use">Items de menu</span>
+          </div>
+          <div class="radius-tile" style="border-radius: 12px;">
+            <span class="px">12 px</span>
+            <span class="use">Boutons, champs</span>
+          </div>
+          <div class="radius-tile" style="border-radius: 16px;">
+            <span class="px">16 px</span>
+            <span class="use">Cartes, modales</span>
+          </div>
+          <div class="radius-tile" style="border-radius: 9999px;">
+            <span class="px">Plein</span>
+            <span class="use">Pilules, badges</span>
+          </div>
+        </div>
+        <ul class="rules">
+          <li>Tout ce qui contient du contenu (carte, modale) utilise <strong>16 px</strong>.</li>
+          <li>Tout ce qui se clique (bouton, champ) utilise <strong>12 px</strong>.</li>
+          <li>Les onglets pilule et les pastilles de statut sont <strong>entièrement arrondis</strong>.</li>
+          <li class="dont">Pas d'angles vifs (0 px) en dehors des bandeaux pleine largeur du fond.</li>
+        </ul>
+      </section>
+
+      <!-- ============================================================
+           OMBRES
+           ============================================================ -->
+      <section id="ombres" class="section">
+        <header class="section-header">
+          <p class="eyebrow">Système</p>
+          <h1>Ombres</h1>
+          <p class="subtitle">Subtiles. Elles soulèvent l'élément, elles ne le décollent pas.</p>
+        </header>
+        <div class="shadow-grid">
+          <div class="shadow-tile shadow-1">
+            <span class="label">Discrète</span>
+            <span class="use">Cartes au repos</span>
+          </div>
+          <div class="shadow-tile shadow-2">
+            <span class="label">Moyenne</span>
+            <span class="use">Carte au survol</span>
+          </div>
+          <div class="shadow-tile shadow-3">
+            <span class="label">Forte</span>
+            <span class="use">Menus déroulants, modales</span>
+          </div>
+        </div>
+        <ul class="rules">
+          <li>Trois niveaux suffisent : discrète au repos, moyenne au survol, forte pour ce qui « flotte » par-dessus la page.</li>
+          <li>L'ombre est toujours <strong>grise neutre</strong> et descend légèrement vers le bas.</li>
+          <li class="dont">Pas d'ombre colorée (violette, bleue, etc.) — cela alourdit la composition.</li>
+          <li class="dont">Pas d'ombres lourdes qui font « pop-up des années 2000 ».</li>
+        </ul>
+      </section>
+
+      <!-- ============================================================
+           BOUTONS
+           ============================================================ -->
+      <section id="boutons" class="section">
+        <header class="section-header">
+          <p class="eyebrow">Composants</p>
+          <h1>Boutons</h1>
+          <p class="subtitle">Un seul bouton principal par écran. Le reste guide sans crier.</p>
+        </header>
+
+        <div class="ds-cols-2">
+          <div class="ds-card">
+            <p class="ds-h3">Principal</p>
+            <div class="btn-row">
+              <button class="btn" type="button">Créer un Zap</button>
+              <button class="btn sm" type="button">Confirmer</button>
+            </div>
+            <p class="swatch-role" style="margin-top: 14px;">Action prioritaire de l'écran. Violet plein.</p>
+          </div>
+          <div class="ds-card">
+            <p class="ds-h3">Secondaire (contour)</p>
+            <div class="btn-row">
+              <button class="btn btn-outline" type="button">Annuler</button>
+              <button class="btn btn-outline sm" type="button">Voir plus</button>
+            </div>
+            <p class="swatch-role" style="margin-top: 14px;">Alternative au bouton principal. Contour violet, fond blanc.</p>
+          </div>
+          <div class="ds-card">
+            <p class="ds-h3">Discret (ghost)</p>
+            <div class="btn-row">
+              <button class="btn btn-ghost" type="button">Retour</button>
+              <button class="btn btn-ghost sm" type="button">Plus tard</button>
+            </div>
+            <p class="swatch-role" style="margin-top: 14px;">Action mineure, sans contour. Pour les navigations légères.</p>
+          </div>
+          <div class="ds-card">
+            <p class="ds-h3">Destructif</p>
+            <div class="btn-row">
+              <button class="btn btn-destructive" type="button">Supprimer</button>
+              <button class="btn btn-destructive sm" type="button">Se déconnecter</button>
+            </div>
+            <p class="swatch-role" style="margin-top: 14px;">Suppression, déconnexion, action irréversible. Rouge plein.</p>
+          </div>
+        </div>
+
+        <ul class="rules">
+          <li>Hauteur des boutons : <strong>52 px</strong> pour l'action principale, <strong>44 px</strong> pour les secondaires.</li>
+          <li>Sur mobile, les boutons principaux occupent <strong>toute la largeur</strong> de leur conteneur.</li>
+          <li>Un seul bouton « principal » (violet plein) par écran. Au-delà, le regard se perd.</li>
+          <li>Libellé court, à l'impératif : « Créer un Zap », « Continuer », « Confirmer ».</li>
+          <li class="dont">Pas de bouton rouge à côté d'un bouton vert — préférer rouge (destructif) à côté d'un bouton neutre (annuler).</li>
+          <li class="dont">Pas de bouton plus petit que <strong>44 px</strong> de haut : on doit pouvoir le toucher au pouce.</li>
+        </ul>
+      </section>
+
+      <!-- ============================================================
+           CHAMPS
+           ============================================================ -->
+      <section id="champs" class="section">
+        <header class="section-header">
+          <p class="eyebrow">Composants</p>
+          <h1>Champs</h1>
+          <p class="subtitle">Calmes au repos, clairs au focus, explicites en cas d'erreur.</p>
+        </header>
+
+        <div class="ds-cols-2">
+          <div class="ds-card">
+            <p class="ds-h3">Standard</p>
+            <label class="field-label">Email</label>
+            <input class="demo-input" type="text" placeholder="nom@example.com">
+          </div>
+          <div class="ds-card">
+            <p class="ds-h3">Au focus</p>
+            <label class="field-label">Mot de passe</label>
+            <input class="demo-input" type="text" placeholder="••••••••" style="border-color: hsl(var(--ring)); box-shadow: 0 0 0 3px hsl(var(--ring) / 0.20);">
+          </div>
+          <div class="ds-card">
+            <p class="ds-h3">Erreur</p>
+            <label class="field-label">Email</label>
+            <input class="demo-input error" type="text" placeholder="nom@example.com" value="non valide">
+            <p class="field-error">Adresse email invalide.</p>
+          </div>
+          <div class="ds-card">
+            <p class="ds-h3">Désactivé</p>
+            <label class="field-label">Email</label>
+            <input class="demo-input" type="text" placeholder="non modifiable" disabled style="opacity: 0.5;">
+          </div>
+        </div>
+
+        <ul class="rules">
+          <li>Hauteur de champ : <strong>48 px</strong>. Fond blanc, contour gris très clair.</li>
+          <li>Au survol et au clic, le contour passe en violet et un halo violet doux apparaît autour : c'est le focus.</li>
+          <li>Chaque champ a un label visible au-dessus. Pas de label dans le placeholder seul.</li>
+          <li>Le placeholder donne un exemple, pas l'instruction (« nom@example.com », pas « Entrez votre email »).</li>
+          <li>Erreur : contour rouge + court message rouge sous le champ.</li>
+          <li class="dont">Pas de champ uniquement souligné — toujours un contour fermé pour qu'on voie où cliquer.</li>
+        </ul>
+      </section>
+
+      <!-- ============================================================
+           ONGLETS PILULE
+           ============================================================ -->
+      <section id="onglets" class="section">
+        <header class="section-header">
+          <p class="eyebrow">Composants</p>
+          <h1>Onglets pilule</h1>
+          <p class="subtitle">Pour filtrer entre des vues équivalentes — pas pour la navigation principale.</p>
+        </header>
+
+        <div class="ds-card">
+          <div class="pill-tabs">
+            <button class="pill active" type="button">Tous <span class="count">24</span></button>
+            <button class="pill" type="button">Actifs <span class="count">12</span></button>
+            <button class="pill" type="button">En pause <span class="count">8</span></button>
+            <button class="pill" type="button">Échoués <span class="count">4</span></button>
+          </div>
+        </div>
+
+        <ul class="rules">
+          <li>L'onglet actif est <strong>violet plein</strong>, les autres sont blancs avec un fin contour gris.</li>
+          <li>Toujours <strong>entièrement arrondis</strong> (forme de pilule).</li>
+          <li>Compteur en petite pastille à droite du libellé, même couleur que l'onglet.</li>
+          <li>Idéal pour 2 à 6 choix. Au-delà, préférer un menu déroulant.</li>
+          <li class="dont">Ne pas les utiliser comme menu principal d'application — c'est le rôle de la barre latérale ou du menu du bas.</li>
+        </ul>
+      </section>
+
+      <!-- ============================================================
+           CARTES
+           ============================================================ -->
+      <section id="cartes" class="section">
+        <header class="section-header">
+          <p class="eyebrow">Composants</p>
+          <h1>Cartes</h1>
+          <p class="subtitle">L'unité de base du contenu : un bloc blanc, légèrement contouré.</p>
+        </header>
+
+        <div class="ds-cols-2">
+          <div class="demo-card">
+            <h4>Connecte Instagram à WhatsApp</h4>
+            <p>Reçois un message dès qu'un commentaire arrive sur ton dernier post. Mise en place en 2 minutes.</p>
+          </div>
+          <div class="demo-card">
+            <h4>Rappel hebdomadaire</h4>
+            <p>Tous les lundis matin, ZapMob t'envoie un récap des automatisations actives sur ta semaine.</p>
+          </div>
+        </div>
+
+        <ul class="rules">
+          <li>Fond <strong>blanc</strong>, contour gris très clair, coins arrondis à <strong>16 px</strong>.</li>
+          <li>Au survol, l'ombre devient légèrement plus marquée : on sent que la carte est cliquable.</li>
+          <li>Padding intérieur de <strong>16 à 24 px</strong>. Titre + une à deux lignes de description.</li>
+          <li>Une carte = une idée. Si on a besoin de deux idées, faire deux cartes.</li>
+          <li class="dont">Pas de carte sur carte. Si on a besoin d'imbriquer, on retire la bordure intérieure.</li>
+        </ul>
+      </section>
+
+      <!-- ============================================================
+           BADGES
+           ============================================================ -->
+      <section id="badges" class="section">
+        <header class="section-header">
+          <p class="eyebrow">Composants</p>
+          <h1>Badges</h1>
+          <p class="subtitle">Un statut, en un coup d'œil. Couleur = signification.</p>
+        </header>
+
+        <div class="ds-card">
+          <div class="badge-row">
+            <span class="badge success"><span class="dot"></span>Réussi</span>
+            <span class="badge info"><span class="dot"></span>En cours</span>
+            <span class="badge warn"><span class="dot"></span>En attente</span>
+            <span class="badge error"><span class="dot"></span>Échoué</span>
+            <span class="badge neutral"><span class="dot"></span>Brouillon</span>
+          </div>
+        </div>
+
+        <ul class="rules">
+          <li>Une couleur par statut, toujours la même : <strong>vert = succès</strong>, <strong>bleu = en cours</strong>, <strong>orange = attente</strong>, <strong>rouge = échec</strong>, <strong>gris = neutre / brouillon</strong>.</li>
+          <li>Petite pastille colorée à gauche, libellé court à droite.</li>
+          <li>Forme entièrement arrondie, taille compacte (texte ~12 px).</li>
+          <li>Le badge sert à <strong>nommer un état</strong>, pas à attirer l'attention décorativement.</li>
+          <li class="dont">Pas de violet ZapMob pour un badge : le violet est réservé aux actions, pas aux statuts.</li>
+        </ul>
+      </section>
+
+      <!-- ============================================================
+           LIENS
+           ============================================================ -->
+      <section id="liens" class="section">
+        <header class="section-header">
+          <p class="eyebrow">Composants</p>
+          <h1>Liens</h1>
+          <p class="subtitle">Discrets dans le texte, mais reconnaissables au survol.</p>
+        </header>
+
+        <div class="ds-card">
+          <p style="margin: 0; font-size: 15px; line-height: 1.6;">
+            Pour aller plus loin, consulte
+            <a href="#" class="demo-link">la documentation ZapMob</a>
+            ou contacte directement
+            <a href="#" class="demo-link">l'équipe support</a>.
+          </p>
+        </div>
+
+        <ul class="rules">
+          <li>Lien en <strong>violet</strong>, sans soulignement au repos.</li>
+          <li>Au survol, le lien se <strong>souligne</strong> — c'est le signal qu'il est cliquable.</li>
+          <li>Texte de lien explicite : on doit comprendre où il mène sans le contexte.</li>
+          <li class="dont">Éviter « cliquer ici » — préférer un texte qui décrit la destination.</li>
+          <li class="dont">Pas de lien en gris : il devient invisible au milieu du texte.</li>
+        </ul>
+      </section>
+
+      <section id="illustrations" class="section">
+        <header class="section-header">
+          <p class="eyebrow">Brand</p>
+          <h1>Illustrations</h1>
+          <p class="subtitle">Visuels statiques pour la communication et la landing page.</p>
+        </header>
+        <div class="search" data-target="#illustrations-grid">
+          <input type="text" placeholder="Rechercher une illustration..." autocomplete="off">
+          <ul class="search-suggestions" hidden></ul>
+        </div>
+        <div id="illustrations-grid" class="hero-grid">
+          <div class="hero-cell" data-name="Arbre 8-bit" data-keywords="arbre tree 8-bit nature feuilles branche zapmob">
+            <img src="assets/illustrations/zappy_tree.png" alt="ZapMob - Zappy sur un arbre 8-bit" class="zappy-hero">
+            <button class="dl-btn" data-download="assets/illustrations/zappy_tree.png" type="button" aria-label="Telecharger zappy_tree.png" title="Telecharger PNG">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
+          </div>
+          <div class="hero-cell" data-name="Smartphone" data-keywords="smartphone phone telephone tel mobile ecran tap notification">
+            <img src="assets/illustrations/zappy_phone.png" alt="Zappy qui tape sur un smartphone" class="zappy-hero">
+            <button class="dl-btn" data-download="assets/illustrations/zappy_phone.png" type="button" aria-label="Telecharger zappy_phone.png" title="Telecharger PNG">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
+          </div>
+          <div class="hero-cell" data-name="Cabine telephonique" data-keywords="cabine telephonique booth retro mob londres rouge">
+            <img src="assets/illustrations/zappy_booth.png" alt="Zappy dans une cabine telephonique retro" class="zappy-hero">
+            <button class="dl-btn" data-download="assets/illustrations/zappy_booth.png" type="button" aria-label="Telecharger zappy_booth.png" title="Telecharger PNG">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
+          </div>
+          <div class="hero-cell" data-name="Pirate" data-keywords="pirate bateau navire mer vagues drapeau pavillon corsaire jolly roger ship boat flag barre gouvernail">
+            <img src="assets/illustrations/zappy_pirate.png" alt="Zappy pirate sur un bateau avec drapeau ZapMob" class="zappy-hero">
+            <button class="dl-btn" data-download="assets/illustrations/zappy_pirate.png" type="button" aria-label="Telecharger zappy_pirate.png" title="Telecharger PNG">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
+          </div>
+          <div class="hero-cell" data-name="Chef cuisinier" data-keywords="chef cuisinier cuisine pizza four toque tablier food livraison resto restaurant delivery">
+            <img src="assets/illustrations/zappy_chef.png" alt="Zappy chef cuisinier qui sort une pizza d'un four a bois" class="zappy-hero">
+            <button class="dl-btn" data-download="assets/illustrations/zappy_chef.png" type="button" aria-label="Telecharger zappy_chef.png" title="Telecharger PNG">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="mascottes" class="section">
+        <header class="section-header">
+          <p class="eyebrow">Mascotte</p>
+          <h1>Mascottes</h1>
+          <p class="subtitle">Animations en pixel-art jouables (spritesheets 9 frames).</p>
+        </header>
+        <div class="search" data-target="#mascottes-grid">
+          <input type="text" placeholder="Rechercher une animation..." autocomplete="off">
+          <ul class="search-suggestions" hidden></ul>
+        </div>
+        <div id="mascottes-grid" class="zappy-grid">
+          <figure class="zappy-cell" data-name="Idle" data-keywords="idle respiration repos breathe statique">
+            <div class="zappy zappy-idle" aria-label="Zappy idle" role="img"></div>
+            <figcaption>Idle</figcaption>
+            <span class="hint">respiration · 1.35s</span>
+            <div class="dl-menu">
+              <button class="dl-btn dl-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Télécharger owl_idle (PNG ou GIF)" title="Télécharger (PNG ou GIF)">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </button>
+              <ul class="dl-menu-list" hidden>
+                <li data-download="assets/mascots/owl_idle.png"><span>PNG</span><span class="ext">spritesheet</span></li>
+                <li data-download="assets/mascots/owl_idle.gif"><span>GIF</span><span class="ext">animation</span></li>
+              </ul>
+            </div>
+          </figure>
+
+          <figure class="zappy-cell" data-name="Walk" data-keywords="walk marche dandinement mouvement pas">
+            <div class="zappy zappy-walk" aria-label="Zappy walk" role="img"></div>
+            <figcaption>Walk</figcaption>
+            <span class="hint">dandinement · 0.8s</span>
+            <div class="dl-menu">
+              <button class="dl-btn dl-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Télécharger owl_walk (PNG ou GIF)" title="Télécharger (PNG ou GIF)">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </button>
+              <ul class="dl-menu-list" hidden>
+                <li data-download="assets/mascots/owl_walk.png"><span>PNG</span><span class="ext">spritesheet</span></li>
+                <li data-download="assets/mascots/owl_walk.gif"><span>GIF</span><span class="ext">animation</span></li>
+              </ul>
+            </div>
+          </figure>
+
+          <figure class="zappy-cell" data-name="Fly" data-keywords="fly vol voler ailes hover survol">
+            <div class="zappy zappy-fly" aria-label="Zappy fly" role="img"></div>
+            <figcaption>Fly</figcaption>
+            <span class="hint">vol · 0.45s · <em>ou :hover</em></span>
+            <div class="dl-menu">
+              <button class="dl-btn dl-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Télécharger owl_fly (PNG ou GIF)" title="Télécharger (PNG ou GIF)">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </button>
+              <ul class="dl-menu-list" hidden>
+                <li data-download="assets/mascots/owl_fly.png"><span>PNG</span><span class="ext">spritesheet</span></li>
+                <li data-download="assets/mascots/owl_fly.gif"><span>GIF</span><span class="ext">animation</span></li>
+              </ul>
+            </div>
+          </figure>
+
+          <figure class="zappy-cell" data-name="Football" data-keywords="football foot ballon jonglage soccer coupe">
+            <div class="zappy zappy-football" aria-label="Zappy football" role="img"></div>
+            <figcaption>Football</figcaption>
+            <span class="hint">jonglage · 0.6s</span>
+            <div class="dl-menu">
+              <button class="dl-btn dl-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Télécharger owl_football (PNG ou GIF)" title="Télécharger (PNG ou GIF)">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </button>
+              <ul class="dl-menu-list" hidden>
+                <li data-download="assets/mascots/owl_football.png"><span>PNG</span><span class="ext">spritesheet</span></li>
+                <li data-download="assets/mascots/owl_football.gif"><span>GIF</span><span class="ext">animation</span></li>
+              </ul>
+            </div>
+          </figure>
+
+          <figure class="zappy-cell" data-name="Magic" data-keywords="magic magie baguette wand etoiles zap sorcier">
+            <div class="zappy zappy-magic" aria-label="Zappy magic" role="img"></div>
+            <figcaption>Magic</figcaption>
+            <span class="hint">zap en preparation · 0.7s</span>
+            <div class="dl-menu">
+              <button class="dl-btn dl-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Télécharger owl_magic (PNG ou GIF)" title="Télécharger (PNG ou GIF)">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </button>
+              <ul class="dl-menu-list" hidden>
+                <li data-download="assets/mascots/owl_magic.png"><span>PNG</span><span class="ext">spritesheet</span></li>
+                <li data-download="assets/mascots/owl_magic.gif"><span>GIF</span><span class="ext">animation</span></li>
+              </ul>
+            </div>
+          </figure>
+
+          <figure class="zappy-cell" data-name="Success" data-keywords="success succes victoire confettis win bravo">
+            <div class="zappy zappy-success" aria-label="Zappy success" role="img"></div>
+            <figcaption>Success</figcaption>
+            <span class="hint">victoire + confettis · 0.55s</span>
+            <div class="dl-menu">
+              <button class="dl-btn dl-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Télécharger owl_success (PNG ou GIF)" title="Télécharger (PNG ou GIF)">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </button>
+              <ul class="dl-menu-list" hidden>
+                <li data-download="assets/mascots/owl_success.png"><span>PNG</span><span class="ext">spritesheet</span></li>
+                <li data-download="assets/mascots/owl_success.gif"><span>GIF</span><span class="ext">animation</span></li>
+              </ul>
+            </div>
+          </figure>
+
+          <figure class="zappy-cell" data-name="Sleep" data-keywords="sleep dormir veille z somnoler nuit pause">
+            <div class="zappy zappy-sleep" aria-label="Zappy sleep" role="img"></div>
+            <figcaption>Sleep</figcaption>
+            <span class="hint">veille · 1.8s</span>
+            <div class="dl-menu">
+              <button class="dl-btn dl-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Télécharger owl_sleep (PNG ou GIF)" title="Télécharger (PNG ou GIF)">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </button>
+              <ul class="dl-menu-list" hidden>
+                <li data-download="assets/mascots/owl_sleep.png"><span>PNG</span><span class="ext">spritesheet</span></li>
+                <li data-download="assets/mascots/owl_sleep.gif"><span>GIF</span><span class="ext">animation</span></li>
+              </ul>
+            </div>
+          </figure>
+
+          <figure class="zappy-cell" data-name="Confused" data-keywords="confused confus 404 question perdu cherche">
+            <div class="zappy zappy-confused" aria-label="Zappy confused" role="img"></div>
+            <figcaption>Confused</figcaption>
+            <span class="hint">404 / cherche · 0.9s</span>
+            <div class="dl-menu">
+              <button class="dl-btn dl-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Télécharger owl_confused (PNG ou GIF)" title="Télécharger (PNG ou GIF)">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </button>
+              <ul class="dl-menu-list" hidden>
+                <li data-download="assets/mascots/owl_confused.png"><span>PNG</span><span class="ext">spritesheet</span></li>
+                <li data-download="assets/mascots/owl_confused.gif"><span>GIF</span><span class="ext">animation</span></li>
+              </ul>
+            </div>
+          </figure>
+
+          <figure class="zappy-cell" data-name="Notify" data-keywords="notify notification alerte cloche bell sonner">
+            <div class="zappy zappy-notify" aria-label="Zappy notify" role="img"></div>
+            <figcaption>Notify</figcaption>
+            <span class="hint">alerte · 0.5s</span>
+            <div class="dl-menu">
+              <button class="dl-btn dl-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Télécharger owl_notify (PNG ou GIF)" title="Télécharger (PNG ou GIF)">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </button>
+              <ul class="dl-menu-list" hidden>
+                <li data-download="assets/mascots/owl_notify.png"><span>PNG</span><span class="ext">spritesheet</span></li>
+                <li data-download="assets/mascots/owl_notify.gif"><span>GIF</span><span class="ext">animation</span></li>
+              </ul>
+            </div>
+          </figure>
+
+          <figure class="zappy-cell" data-name="Dance" data-keywords="dance danse balancement musique notes celebration party">
+            <div class="zappy zappy-dance" aria-label="Zappy dance" role="img"></div>
+            <figcaption>Dance</figcaption>
+            <span class="hint">celebration · 0.6s</span>
+            <div class="dl-menu">
+              <button class="dl-btn dl-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Télécharger owl_dance (PNG ou GIF)" title="Télécharger (PNG ou GIF)">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </button>
+              <ul class="dl-menu-list" hidden>
+                <li data-download="assets/mascots/owl_dance.png"><span>PNG</span><span class="ext">spritesheet</span></li>
+                <li data-download="assets/mascots/owl_dance.gif"><span>GIF</span><span class="ext">animation</span></li>
+              </ul>
+            </div>
+          </figure>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    /* === Telechargement fichier (un seul format : data-download sur le bouton) === */
+    function triggerDownload(file) {
+      if (!file) return;
+      var a = document.createElement('a');
+      a.href = file;
+      a.download = file.split('/').pop();
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+    document.querySelectorAll('.dl-btn[data-download]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        triggerDownload(btn.dataset.download);
+      });
+    });
+
+    /* === Menus PNG / GIF (mascottes) === */
+    (function () {
+      var openMenu = null;
+      function closeMenu() {
+        if (!openMenu) return;
+        var list = openMenu.querySelector('.dl-menu-list');
+        var trigger = openMenu.querySelector('.dl-trigger');
+        if (list) list.hidden = true;
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        openMenu = null;
+      }
+      document.querySelectorAll('.dl-menu').forEach(function (menu) {
+        var trigger = menu.querySelector('.dl-trigger');
+        var list = menu.querySelector('.dl-menu-list');
+        if (!trigger || !list) return;
+        trigger.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var wasOpen = openMenu === menu;
+          closeMenu();
+          if (!wasOpen) {
+            list.hidden = false;
+            trigger.setAttribute('aria-expanded', 'true');
+            openMenu = menu;
+          }
+        });
+        list.querySelectorAll('li[data-download]').forEach(function (li) {
+          li.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            triggerDownload(li.dataset.download);
+            closeMenu();
+          });
+        });
+      });
+      document.addEventListener('click', function (e) {
+        if (openMenu && !openMenu.contains(e.target)) closeMenu();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeMenu();
+      });
+    })();
+
+    /* === "Copier en markdown" : 1 bouton par section === */
+    (function () {
+      function nodeToMarkdown(node, depth) {
+        depth = depth || 0;
+        var md = '';
+        if (node.nodeType === Node.TEXT_NODE) {
+          return node.textContent.replace(/\s+/g, ' ');
+        }
+        if (node.nodeType !== Node.ELEMENT_NODE) return '';
+        // Skip interactive / decorative bits
+        if (node.matches && (
+          node.matches('button, .dl-menu, .dl-menu-list, .copy-md-btn, .copy-btn, .dl-btn, svg, script, style, .search, .search-suggestions, .global-search')
+        )) return '';
+        var tag = node.tagName.toLowerCase();
+        var childText = function () {
+          var parts = [];
+          node.childNodes.forEach(function (c) { parts.push(nodeToMarkdown(c, depth)); });
+          return parts.join('').replace(/[ \t]+\n/g, '\n').replace(/\s+/g, ' ').trim();
+        };
+        switch (tag) {
+          case 'h1': return '\n# ' + childText() + '\n\n';
+          case 'h2': return '\n## ' + childText() + '\n\n';
+          case 'h3': return '\n### ' + childText() + '\n\n';
+          case 'h4': return '\n#### ' + childText() + '\n\n';
+          case 'p':  return childText() + '\n\n';
+          case 'strong':
+          case 'b':  return '**' + childText() + '**';
+          case 'em':
+          case 'i':  return '*' + childText() + '*';
+          case 'code': return '`' + childText() + '`';
+          case 'br': return '\n';
+          case 'a': {
+            var href = node.getAttribute('href') || '';
+            var txt = childText();
+            return href ? '[' + txt + '](' + href + ')' : txt;
+          }
+          case 'ul':
+          case 'ol': {
+            var out = '\n';
+            var i = 1;
+            node.querySelectorAll(':scope > li').forEach(function (li) {
+              var prefix = tag === 'ol' ? (i++) + '. ' : '- ';
+              var isDont = li.classList.contains('dont');
+              out += prefix + (isDont ? '[À éviter] ' : '') + nodeToMarkdown(li, depth + 1).trim() + '\n';
+            });
+            return out + '\n';
+          }
+          case 'li': return childText();
+          case 'img': {
+            var alt = node.getAttribute('alt') || '';
+            var src = node.getAttribute('src') || '';
+            return src ? '![' + alt + '](' + src + ')' : '';
+          }
+        }
+        // Default : recurse into children, separated by space
+        var bits = [];
+        node.childNodes.forEach(function (c) {
+          var s = nodeToMarkdown(c, depth);
+          if (s) bits.push(s);
+        });
+        // Treat the eyebrow + subtitle as a friendly intro block
+        if (node.classList && node.classList.contains('section-header')) {
+          return bits.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n\n';
+        }
+        return bits.join(' ');
+      }
+
+      function sectionToMarkdown(sec) {
+        var md = nodeToMarkdown(sec, 0);
+        // Special add-ons : injecter les données structurées clés (couleurs / illustrations / mascottes)
+        var extras = '';
+        var swatches = sec.querySelectorAll('.swatch[data-hex]');
+        if (swatches.length) {
+          extras += '\n### Codes couleur\n\n';
+          swatches.forEach(function (sw) {
+            extras += '- **' + (sw.dataset.name || '') + '** — `' + sw.dataset.hex + '`\n';
+          });
+          extras += '\n';
+        }
+        var heroes = sec.querySelectorAll('.hero-cell[data-name]');
+        if (heroes.length) {
+          extras += '\n### Illustrations\n\n';
+          heroes.forEach(function (h) {
+            var btn = h.querySelector('.dl-btn[data-download]');
+            var file = btn ? btn.dataset.download : '';
+            extras += '- ' + (h.dataset.name || '') + (file ? ' — `' + file + '`' : '') + '\n';
+          });
+          extras += '\n';
+        }
+        var mascots = sec.querySelectorAll('.zappy-cell[data-name]');
+        if (mascots.length) {
+          extras += '\n### Mascottes\n\n';
+          mascots.forEach(function (m) {
+            var hint = m.querySelector('.hint');
+            var lis = m.querySelectorAll('.dl-menu-list li[data-download]');
+            var files = [];
+            lis.forEach(function (li) { files.push('`' + li.dataset.download + '`'); });
+            extras += '- **' + (m.dataset.name || '') + '** — '
+                   + (hint ? hint.textContent.trim() + ' — ' : '')
+                   + (files.length ? files.join(' / ') : '')
+                   + '\n';
+          });
+          extras += '\n';
+        }
+        return (md + extras).replace(/\n{3,}/g, '\n\n').trim() + '\n';
+      }
+
+      function copyText(text, btn, labelEl, originalLabel) {
+        var done = function () {
+          btn.classList.add('copied');
+          if (labelEl) labelEl.textContent = 'Copié !';
+          setTimeout(function () {
+            btn.classList.remove('copied');
+            if (labelEl) labelEl.textContent = originalLabel;
+          }, 1400);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () {
+            var ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); } catch (_) {}
+            ta.remove(); done();
+          });
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); } catch (_) {}
+          ta.remove(); done();
+        }
+      }
+
+      var globalBtn = document.getElementById('copy-md-all');
+      if (globalBtn) {
+        var labelEl = globalBtn.querySelector('.copy-md-label');
+        var originalLabel = labelEl ? labelEl.textContent : '';
+        globalBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          var brand = 'ZapMob — Charte de marque & design system';
+          var parts = ['# ' + brand + '\n'];
+          document.querySelectorAll('main.content > section.section').forEach(function (sec) {
+            parts.push(sectionToMarkdown(sec));
+          });
+          copyText(parts.join('\n---\n\n'), globalBtn, labelEl, originalLabel);
+        });
+      }
+    })();
+
+    /* === Copie code hexadecimal (couleurs) === */
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      var labelEl = btn.querySelector('.copy-label');
+      var originalLabel = labelEl ? labelEl.textContent : '';
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var value = btn.dataset.copy;
+        if (!value) return;
+        var done = function () {
+          btn.classList.add('copied');
+          if (labelEl) labelEl.textContent = 'Copié !';
+          setTimeout(function () {
+            btn.classList.remove('copied');
+            if (labelEl) labelEl.textContent = originalLabel;
+          }, 1200);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(value).then(done).catch(function () {
+            var ta = document.createElement('textarea');
+            ta.value = value;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (_) {}
+            ta.remove();
+            done();
+          });
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = value;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (_) {}
+          ta.remove();
+          done();
+        }
+      });
+    });
+
+    document.querySelectorAll('.search').forEach(function (box) {
+      var input = box.querySelector('input');
+      var list = box.querySelector('.search-suggestions');
+      var grid = document.querySelector(box.dataset.target);
+      if (!grid) return;
+
+      var items = Array.from(grid.children).map(function (el) {
+        return {
+          el: el,
+          name: el.dataset.name || '',
+          keywords: ((el.dataset.keywords || el.dataset.name) || '').toLowerCase(),
+          hint: (el.querySelector('.hint') || {}).textContent || ''
+        };
+      });
+
+      var activeIndex = -1;
+      var current = [];
+
+      function highlight(name, q) {
+        if (!q) return name;
+        var i = name.toLowerCase().indexOf(q);
+        if (i < 0) return name;
+        return name.slice(0, i)
+          + '<span class="match">' + name.slice(i, i + q.length) + '</span>'
+          + name.slice(i + q.length);
+      }
+
+      function render(filter) {
+        var q = filter.trim().toLowerCase();
+        list.innerHTML = '';
+        current = q
+          ? items.filter(function (i) { return i.keywords.indexOf(q) !== -1; })
+          : items.slice();
+        if (!current.length) { list.hidden = true; return; }
+        current.forEach(function (m, idx) {
+          var li = document.createElement('li');
+          li.innerHTML = '<span>' + highlight(m.name, q) + '</span>'
+            + '<span class="hint-tag">' + m.hint + '</span>';
+          li.addEventListener('mousedown', function (e) {
+            e.preventDefault();
+            select(m);
+          });
+          li.addEventListener('mouseenter', function () {
+            activeIndex = idx;
+            updateActive();
+          });
+          list.appendChild(li);
+        });
+        activeIndex = 0;
+        updateActive();
+        list.hidden = false;
+      }
+
+      function updateActive() {
+        Array.from(list.children).forEach(function (li, i) {
+          li.classList.toggle('active', i === activeIndex);
+        });
+      }
+
+      function select(m) {
+        grid.prepend(m.el);
+        m.el.classList.remove('search-flash');
+        void m.el.offsetWidth;
+        m.el.classList.add('search-flash');
+        input.value = m.name;
+        list.hidden = true;
+        m.el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      input.addEventListener('input', function () { render(input.value); });
+      input.addEventListener('focus', function () { render(input.value); });
+      input.addEventListener('blur', function () {
+        setTimeout(function () { list.hidden = true; }, 150);
+      });
+      input.addEventListener('keydown', function (e) {
+        if (list.hidden || !current.length) {
+          if (e.key === 'ArrowDown') { render(input.value); e.preventDefault(); }
+          return;
+        }
+        if (e.key === 'ArrowDown') {
+          activeIndex = (activeIndex + 1) % current.length;
+          updateActive();
+          e.preventDefault();
+        } else if (e.key === 'ArrowUp') {
+          activeIndex = (activeIndex - 1 + current.length) % current.length;
+          updateActive();
+          e.preventDefault();
+        } else if (e.key === 'Enter') {
+          if (activeIndex >= 0) {
+            select(current[activeIndex]);
+            e.preventDefault();
+          }
+        } else if (e.key === 'Escape') {
+          list.hidden = true;
+        }
+      });
+    });
+
+    /* ============================================================
+       Sidebar : ouvrir le groupe qui contient l'ancre courante
+       ============================================================ */
+    (function () {
+      const groups = document.querySelectorAll('.sidebar details.nav-group');
+      function openGroupForHash(hash) {
+        if (!hash) return;
+        groups.forEach(g => {
+          const match = g.querySelector('a[href="' + hash + '"]');
+          if (match) g.open = true;
+        });
+      }
+      window.openSidebarGroupForHash = openGroupForHash;
+      openGroupForHash(window.location.hash);
+      document.querySelectorAll('.sidebar .group-items a').forEach(a => {
+        a.addEventListener('click', () => {
+          const parent = a.closest('details.nav-group');
+          if (parent) parent.open = true;
+        });
+      });
+      window.addEventListener('hashchange', () => openGroupForHash(window.location.hash));
+    })();
+
+    /* ============================================================
+       Recherche globale (toute la charte)
+       ============================================================ */
+    (function () {
+      const box = document.querySelector('.global-search');
+      if (!box) return;
+      const input = box.querySelector('.global-search-input');
+      const list = box.querySelector('.global-search-list');
+
+      // Construire l'index :
+      //  - 1 entrée par section (titre <h1>)
+      //  - 1 entrée par élément cherchable (logo-tile, swatch, hero-cell, zappy-cell)
+      const index = [];
+
+      document.querySelectorAll('main.content > section[id]').forEach(function (sec) {
+        const h1 = sec.querySelector('.section-header h1');
+        const eyebrow = sec.querySelector('.section-header .eyebrow');
+        if (!h1) return;
+        index.push({
+          kind: 'section',
+          name: h1.textContent.trim(),
+          group: eyebrow ? eyebrow.textContent.trim() : '',
+          id: sec.id,
+          target: sec,
+          searchText: (h1.textContent + ' ' + (eyebrow ? eyebrow.textContent : '')).toLowerCase()
+        });
+      });
+
+      function pushItems(selector, kindLabel) {
+        document.querySelectorAll(selector).forEach(function (el) {
+          const sec = el.closest('section[id]');
+          if (!sec) return;
+          const name = el.dataset.name || (el.querySelector('.swatch-name') ? el.querySelector('.swatch-name').textContent.trim() : '');
+          if (!name) return;
+          const kw = (el.dataset.keywords || '') + ' ' + name + ' ' + (el.dataset.hex || '');
+          index.push({
+            kind: 'item',
+            kindLabel: kindLabel,
+            name: name,
+            group: kindLabel,
+            id: sec.id,
+            target: el,
+            searchText: kw.toLowerCase()
+          });
+        });
+      }
+
+      pushItems('.logo-board .logo-tile', 'Logo');
+      pushItems('#couleurs .swatch', 'Couleur');
+      pushItems('#illustrations .hero-cell', 'Illustration');
+      pushItems('#mascottes .zappy-cell', 'Mascotte');
+
+      let activeIndex = -1;
+      let current = [];
+
+      function highlight(text, q) {
+        if (!q) return text;
+        const i = text.toLowerCase().indexOf(q);
+        if (i < 0) return text;
+        return text.slice(0, i)
+          + '<span class="match">' + text.slice(i, i + q.length) + '</span>'
+          + text.slice(i + q.length);
+      }
+
+      const sectionIconSvg = '<svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>';
+      const itemIconSvg = '<svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>';
+
+      function render(filter) {
+        const q = filter.trim().toLowerCase();
+        list.innerHTML = '';
+        current = q
+          ? index.filter(function (i) { return i.searchText.indexOf(q) !== -1; })
+          : index.slice(0, 8);
+        if (!current.length) {
+          list.innerHTML = '<li class="global-search-empty">Aucun résultat</li>';
+          list.hidden = false;
+          activeIndex = -1;
+          return;
+        }
+        current.forEach(function (m, idx) {
+          const li = document.createElement('li');
+          const icon = m.kind === 'section' ? sectionIconSvg : itemIconSvg;
+          li.innerHTML = icon
+            + '<span class="gs-name">' + highlight(m.name, q) + '</span>'
+            + '<span class="gs-tag">' + (m.kind === 'section' ? m.group : m.kindLabel) + '</span>';
+          li.addEventListener('mousedown', function (e) {
+            e.preventDefault();
+            select(m);
+          });
+          li.addEventListener('mouseenter', function () {
+            activeIndex = idx;
+            updateActive();
+          });
+          list.appendChild(li);
+        });
+        activeIndex = 0;
+        updateActive();
+        list.hidden = false;
+      }
+
+      function updateActive() {
+        Array.from(list.children).forEach(function (li, i) {
+          li.classList.toggle('active', i === activeIndex);
+        });
+      }
+
+      function select(m) {
+        if (window.openSidebarGroupForHash) window.openSidebarGroupForHash('#' + m.id);
+        const sec = document.getElementById(m.id);
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const flashTarget = m.kind === 'section' ? sec : m.target;
+        if (flashTarget) {
+          flashTarget.classList.remove('gs-flash');
+          void flashTarget.offsetWidth;
+          flashTarget.classList.add('gs-flash');
+          setTimeout(function () { flashTarget.classList.remove('gs-flash'); }, 1400);
+        }
+        if (m.kind === 'item' && m.target && m.target !== sec) {
+          setTimeout(function () {
+            m.target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 350);
+        }
+        input.value = m.name;
+        list.hidden = true;
+        input.blur();
+      }
+
+      input.addEventListener('input', function () { render(input.value); });
+      input.addEventListener('focus', function () { render(input.value); });
+      input.addEventListener('blur', function () {
+        setTimeout(function () { list.hidden = true; }, 150);
+      });
+      input.addEventListener('keydown', function (e) {
+        if (list.hidden || !current.length) {
+          if (e.key === 'ArrowDown') { render(input.value); e.preventDefault(); }
+          return;
+        }
+        if (e.key === 'ArrowDown') {
+          activeIndex = (activeIndex + 1) % current.length;
+          updateActive();
+          e.preventDefault();
+        } else if (e.key === 'ArrowUp') {
+          activeIndex = (activeIndex - 1 + current.length) % current.length;
+          updateActive();
+          e.preventDefault();
+        } else if (e.key === 'Enter') {
+          if (activeIndex >= 0) {
+            select(current[activeIndex]);
+            e.preventDefault();
+          }
+        } else if (e.key === 'Escape') {
+          list.hidden = true;
+          input.blur();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

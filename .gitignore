@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# Editor / IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Claude Code workspace
+.claude/
+
+# Python (outils)
+__pycache__/
+*.pyc
+.venv/
+venv/
