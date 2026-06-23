@@ -14,11 +14,11 @@ SCALE = 10
 W_LOGICAL, H_LOGICAL = 72, 60
 W, H = W_LOGICAL * SCALE, H_LOGICAL * SCALE
 
-# === Palette (exact aux autres illustrations) ===
-P    = (147,  79, 235, 255)   # Zappy primaire
-L    = (180, 130, 245, 255)   # Zappy ailes (light)
-D    = ( 60,  60,  78, 255)   # Yeux / pattes / contours
-Y    = (251, 191,  36, 255)   # Bec
+# === Palette (exact aux autres illustrations / spritesheet mascotte) ===
+P    = (147,  79, 235, 255)   # Zappy primaire (corps)
+L    = (180, 130, 245, 255)   # Zappy ailes (light purple)
+D    = ( 50,  45,  75, 255)   # Yeux / pattes (dark — match owl sprite)
+Y    = (255, 196,  61, 255)   # Bec (match owl sprite)
 WHT  = (255, 255, 255, 255)
 WS   = (224, 220, 224, 255)   # Ombre douce sous toque / tablier
 DRK  = ( 30,  26,  62, 255)   # Intérieur four sombre
@@ -256,7 +256,16 @@ for cx, cy, rx, ry, c in smokes:
                 px(x, y, c)
 
 # ====================================================================
-# ZAPPY CHEF (à gauche)
+# ZAPPY CHEF (à gauche) — fidèle au spritesheet mascotte (owl_*.png)
+#
+# Le sprite mascotte canonique (32×32 logique) a :
+#   - 2 tufts/oreilles (2 px de large, séparés de 4 px)
+#   - tête 10 px large
+#   - 2 yeux foncés (2 px × 2 lignes)
+#   - bec jaune 2 px de large
+#   - ailes light-purple (2 px × 3 lignes) qui dépassent du corps
+#   - 3 pattes foncées (1 px), espacées de 2 px
+# On garde ces proportions exactes et on ajoute toque + tablier.
 # ====================================================================
 palette = {
     "P": P, "L": L, "D": D, "Y": Y,
@@ -264,100 +273,122 @@ palette = {
 }
 
 zappy_rows = [
-    ".....WWWWWW...",   # 0  toque puff (compact)
-    "....WWWWWWWW..",   # 1  puff
-    "...WWWWWWWWWW.",   # 2  puff plus large
-    "..WWWWWWWWWWWW",   # 3  puff max
-    "..WWWWWWWWWWWW",   # 4  puff max
-    "..WWWWWWWWWWWW",   # 5  puff max
-    "...WWWWWWWWWW.",   # 6  puff retrait
-    "....WWWWWWWW..",   # 7  puff base
-    ".....ssssss...",   # 8  ombre (sépare puff/bande)
-    ".....WWWWWW...",   # 9  bande étroite
-    ".....WWWWWW...",   # 10 bande étroite
-    ".....PPPP.....",   # 11 sommet tête
-    "....PPPPPP....",   # 12 tête
-    "...LPDPPDPL...",   # 13 tête + yeux + ailes
-    "...LPPYYPPL...",   # 14 tête + bec
-    "....PWWWWWP...",   # 15 cou + haut tablier (bib + sangles)
-    "...PPWWWWPP...",   # 16 corps + tablier
-    "...PPWWWWPP...",   # 17 tablier
-    "...PPWWWWPP...",   # 18 tablier
-    "...PPWWWWPP...",   # 19 tablier
-    "....PPPPPP....",   # 20 bas du corps
-    ".....D..D.....",   # 21 pattes
-    ".....D..D.....",   # 22
-    ".....D..D.....",   # 23
+    "....WWWWWW....",   # 0  toque — sommet
+    "...WWWWWWWW...",   # 1  toque — élargissement
+    "..WWWWWWWWWW..",   # 2  toque — large
+    ".WWWWWWWWWWWW.",   # 3  toque — max
+    ".WWWWWWWWWWWW.",   # 4  toque — max
+    ".WWWWWWWWWWWW.",   # 5  toque — max
+    "..WWWWWWWWWW..",   # 6  toque — retrait
+    "...ssssssss...",   # 7  ombre douce sous la toque
+    "...WWWWWWWW...",   # 8  bande de la toque
+    "...WWWWWWWW...",   # 9  bande de la toque
+    "...PP....PP...",   # 10 tufts (oreilles owl) — col 3-4 et 9-10
+    "...PP....PP...",   # 11 tufts
+    "..PPPPPPPPPP..",   # 12 tête (10 large, cols 2-11)
+    "..PPPPPPPPPP..",   # 13 tête
+    "..PDDPPPPDDP..",   # 14 yeux (cols 3-4 et 9-10)
+    "..PDDPPPPDDP..",   # 15 yeux
+    "LLPPPPYYPPPPLL",   # 16 ailes (cols 0-1, 12-13) + bec (cols 6-7)
+    "LLPWWWWWWWWPLL",   # 17 ailes + haut du tablier (bib)
+    "LLPWWWWWWWWPLL",   # 18 ailes + tablier
+    "..PWWWWWWWWP..",   # 19 corps + tablier
+    "..PWWWWWWWWP..",   # 20 corps + tablier
+    "..PPPPPPPPPP..",   # 21 bas du corps
+    "...D..D..D....",   # 22 pattes — 3 pattes (cols 3, 6, 9)
+    "...D..D..D....",   # 23 pattes
+    "...D..D..D....",   # 24 pattes
+    "...D..D..D....",   # 25 pattes
 ]
-ZAP_X, ZAP_Y = 3, 17
+ZAP_X, ZAP_Y = 2, 17
 grid(ZAP_X, ZAP_Y, zappy_rows, palette)
 
-# Petite bande dorée (cordon de toque) — détail subtil
-for x in range(9, 13):
-    px(x, 27, Y if x in (9, 12) else WS)
+# Outline gris très doux sur la toque (pour qu'elle se voie sur fond blanc).
+# On parcourt le sprite et on dessine WS sur les pixels transparents adjacents
+# aux pixels blancs de la toque (rows 0..9 du sprite).
+def is_toque_white(sx, sy):
+    if 0 <= sy < 10 and 0 <= sx < 14:
+        ch = zappy_rows[sy][sx]
+        return ch == "W"
+    return False
 
-# ====================================================================
-# PELLE À PIZZA (peel) — manche tenu par l'aile droite (col 13, abs row 30)
-# ====================================================================
-# Manche : 2 px d'épaisseur, de l'aile (col 14) jusqu'au début de la pala (col 30)
-for x in range(14, 31):
-    px(x, 30, WOOD)
-    px(x, 31, WOOD2)
-
-# Pala (palette plate) cols 30-44, rows 28-32 (5 px d'épaisseur, coins arrondis)
-for y in range(28, 33):
-    for x in range(30, 45):
-        # arrondi aux 4 coins
-        if (x == 30 and y in (28, 32)) or (x == 44 and y in (28, 32)):
+for sy in range(0, 11):
+    for sx in range(-1, 15):
+        # si la case courante est transparente mais une voisine est toque blanche → outline
+        if is_toque_white(sx, sy):
             continue
-        if (x == 31 and y == 28) or (x == 31 and y == 32):
-            pass  # garder rempli
-        px(x, y, WOOD)
-# Veines de bois plus foncées
-for x in range(31, 44):
-    px(x, 31, WOOD2)
-px(35, 29, WOOD2); px(40, 30, WOOD2); px(37, 28, WOOD2)
+        if any(is_toque_white(sx + dx, sy + dy)
+               for dx, dy in [(-1, 0), (1, 0), (0, -1), (0, 1)]):
+            px(ZAP_X + sx, ZAP_Y + sy, WS)
+
+# Petit cordon doré sur la bande de la toque (détail subtil)
+px(ZAP_X + 4, ZAP_Y + 9, Y)
+px(ZAP_X + 9, ZAP_Y + 9, Y)
 
 # ====================================================================
-# PIZZA SUR LA PALA (centrée à (37, 25), 7 wide × 6 tall)
+# PELLE À PIZZA (peel) — manche tenu par l'aile droite
+# Aile droite : abs cols 14-15, rows 33-35 (≃ ZAP_X+12..13, ZAP_Y+16..18)
+# ====================================================================
+# Manche en bois : 2 px d'épaisseur, de l'aile (col 16) à la pala (col 30)
+for x in range(16, 31):
+    px(x, 33, WOOD)
+    px(x, 34, WOOD2)
+
+# Pala (paddle plat) cols 30-44, rows 31-35 (5 px d'épaisseur)
+for y in range(31, 36):
+    for x in range(30, 45):
+        # coins arrondis (haut/bas extrémité gauche)
+        if (x == 30 and y in (31, 35)):
+            continue
+        if (x == 44 and y in (31, 35)):
+            continue
+        px(x, y, WOOD)
+# Veines de bois plus foncées (centre)
+for x in range(31, 44):
+    px(x, 34, WOOD2)
+px(35, 32, WOOD2); px(40, 33, WOOD2); px(37, 31, WOOD2)
+
+# ====================================================================
+# PIZZA SUR LA PALA — centrée à (37, 28), 7 wide × 6 tall
+# Bas de pizza row 31 = repose sur la pala
 # ====================================================================
 pizza_rows = [
-    "..CCC..",   # 0  abs row 22
-    ".CSSSC.",   # 1  abs row 23
-    "CSSSSSC",   # 2  abs row 24
-    "CSSSSSC",   # 3  abs row 25
-    "CSSSSSC",   # 4  abs row 26
-    ".CSSSC.",   # 5  abs row 27
-    "..CCC..",   # 6  abs row 28 (touche la pala)
+    "..CCC..",   # 0  abs row 25
+    ".CSSSC.",   # 1  abs row 26
+    "CSSSSSC",   # 2  abs row 27
+    "CSSSSSC",   # 3  abs row 28
+    "CSSSSSC",   # 4  abs row 29
+    ".CSSSC.",   # 5  abs row 30
+    "..CCC..",   # 6  abs row 31 (touche la pala)
 ]
 ppal = {"C": CR, "S": SC, ".": None}
-grid(34, 22, pizza_rows, ppal)
+grid(34, 25, pizza_rows, ppal)
 
 # Garnitures : pepperoni, fromage, basilic
 # Fromage (jaune) — petites taches
-px(36, 24, CH)
-px(39, 26, CH)
-px(38, 25, CH)
-px(37, 27, CH)
+px(36, 27, CH)
+px(39, 29, CH)
+px(38, 28, CH)
+px(37, 30, CH)
 # Pepperoni (rondelles rouge foncé)
-px(36, 25, PE)
-px(39, 24, PE)
-px(38, 26, PE)
+px(36, 28, PE)
+px(39, 27, PE)
+px(38, 29, PE)
 # Basilic (vert)
-px(37, 25, HB)
-px(38, 27, HB)
+px(37, 28, HB)
+px(38, 30, HB)
 # Ombre de croûte (côté bas)
-px(35, 27, CRD)
-px(39, 27, CRD)
-px(36, 28, CRD)
-px(38, 28, CRD)
+px(35, 30, CRD)
+px(39, 30, CRD)
+px(36, 31, CRD)
+px(38, 31, CRD)
 
 # ====================================================================
 # Petite vapeur au-dessus de la pizza
 # ====================================================================
-for (x, y) in [(36, 20), (38, 19), (37, 21)]:
+for (x, y) in [(36, 23), (38, 22), (37, 24)]:
     px(x, y, SM)
-for (x, y) in [(37, 17), (38, 16)]:
+for (x, y) in [(37, 20), (38, 19)]:
     px(x, y, SM2)
 
 # ====================================================================

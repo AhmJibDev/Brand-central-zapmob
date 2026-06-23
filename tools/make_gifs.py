@@ -4,6 +4,7 @@ matching the CSS animation durations used in index.html.
 """
 
 import os
+import numpy as np
 from PIL import Image
 
 import pathlib
@@ -47,23 +48,34 @@ def make_gif(sheet_name, total_seconds):
 
     duration_ms = max(20, int(round(total_seconds * 1000 / 9)))
 
-    # GIF needs palette mode. Use a flat white background -> animation gif works for general usage.
-    # To preserve some transparency we use mode='P' with transparency index.
+    # GIF only supports 1-bit alpha (a single palette index marks transparent).
+    # We quantize opaque pixels into a 255-colour adaptive palette, reserve index 255
+    # for transparency, and force every transparent pixel to that index. Saving with
+    # transparency=255 and disposal=2 keeps the background see-through on any surface.
+    TRANS_IDX = 255
     out_frames = []
     for f in frames:
-        # composite onto transparent bg, then convert to P with adaptive palette
-        # Pillow handles transparency in GIF via the "transparency" key.
-        # Use Image.quantize to reduce colour bleed.
         q = f.convert("RGBA")
-        # split alpha; binary alpha for GIF transparency
         alpha = q.split()[3]
-        mask = alpha.point(lambda a: 255 if a > 128 else 0)
-        # paste RGB onto a fully-transparent "white" canvas first (avoid black bleeding through)
-        bg = Image.new("RGBA", q.size, (255, 255, 255, 0))
-        bg.paste(q, mask=mask)
-        p = bg.convert("RGB").quantize(colors=128, method=Image.MEDIANCUT)
-        # add transparency: assign palette index 0 as transparent for any pixel where mask==0
-        # simpler: paste onto white solid, no transparency (works on any bg)
+        # hard threshold so we don't get a semi-opaque halo
+        mask_arr = (np.array(alpha, dtype=np.uint8) > 128).astype(np.uint8) * 255
+
+        # Quantize only RGB into 255 colours; leave index 255 for transparency.
+        p = q.convert("RGB").quantize(colors=255, method=Image.MEDIANCUT, dither=Image.NONE)
+
+        # Extend palette so index 255 exists (magenta — never displayed).
+        pal = p.getpalette()
+        if len(pal) < (TRANS_IDX + 1) * 3:
+            pal = pal + [0] * ((TRANS_IDX + 1) * 3 - len(pal))
+        pal[TRANS_IDX * 3 : TRANS_IDX * 3 + 3] = [255, 0, 255]
+
+        # Force transparent pixels to index 255.
+        idx_arr = np.array(p, dtype=np.uint8)
+        idx_arr[mask_arr == 0] = TRANS_IDX
+        p = Image.fromarray(idx_arr, mode="P")
+        p.putpalette(pal)
+        p.info["transparency"] = TRANS_IDX
+
         out_frames.append(p)
 
     out_path = os.path.join(ROOT, sheet_name.replace(".png", ".gif"))
@@ -74,6 +86,7 @@ def make_gif(sheet_name, total_seconds):
         duration=duration_ms,
         loop=0,
         disposal=2,
+        transparency=TRANS_IDX,
         optimize=False,
     )
     print(f"-> {out_path}  ({duration_ms}ms/frame, 9 frames, {big_size[0]}x{big_size[1]})")
